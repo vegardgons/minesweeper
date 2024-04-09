@@ -9,6 +9,8 @@ public class Grid<E> implements IGrid<E> {
 
   private int rows;
   private int cols;
+  private int bombs;
+  
   private E defaultValue;
   private List<GridCell<E>> grid;
 
