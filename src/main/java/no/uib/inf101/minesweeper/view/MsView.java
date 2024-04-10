@@ -1,88 +1,177 @@
 package no.uib.inf101.minesweeper.view;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.Font;
-import java.awt.FontMetrics;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.geom.Rectangle2D;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.WindowEvent;
+import java.awt.event.WindowListener;
+import java.awt.event.WindowAdapter;
+
+import java.util.Arrays;
+import java.util.List;
+
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import no.uib.inf101.grid.GridCell;
-import no.uib.inf101.minesweeper.model.GameState;
+import javax.swing.WindowConstants;
 
-/** Represents the visuals for tetris. */
-public class MsView extends JPanel {
+import no.uib.inf101.grid.Location;
+import no.uib.inf101.grid.Move;
+import no.uib.inf101.minesweeper.model.GameBoard;
+import no.uib.inf101.minesweeper.model.GameBoard;
+import no.uib.inf101.minesweeper.model.Graphics;
+import no.uib.inf101.minesweeper.player.Player;
 
-  private ViewableMsModel viewableMsModel;
-  private ColorTheme colorTheme;
-  private static final Color MARGINCOLOR = Color.LIGHT_GRAY;
-  private static final double OUTERMARGIN = 5;
-  private static final double INNERMARGIN = 2;
+/**
+ * This class combines two buttons with a Clickable grid in one JFrame
+ * The buttons are used to end or restart the game while the grid is used to
+ * display the state of the game and for the user to select next move.
+ *
+ * @author Martin Vatshelle - martin.vatshelle@uib.no
+ */
+public class MsView implements ActionListener, Graphics {
 
-  /**
-   * Creates a MinesweeperView with a specified grid.
-   * 
-   * @param viewableMsModel grid to be displayed
-   */
-  public MsView(ViewableMsModel viewableMsModel) {
-    this.viewableMsModel = viewableMsModel;
-    this.colorTheme = new DefaultColorTheme();
-    this.setBackground(colorTheme.getBackgroundColor());
-    this.setFocusable(true);
-    this.setPreferredSize(new Dimension(400, 500));
-  }
+	private JButton backButton; // Button to go back to end the game and go back to main menu
+	private JButton restartButton; // Button to restart the game
+	private JLabel statusMessage; // field for displaying message to user
+	private ClickableGrid board; // clickable grid for user input
+	private Iterable<Player> players;
+	private JFrame frame;
 
-  @Override
-  public void paintComponent(Graphics g) {
-    super.paintComponent(g);
-    Graphics2D g2 = (Graphics2D) g;
-    drawGame(g2);
-    if (viewableMsModel.getGameState() == GameState.GAME_OVER) {
-      drawGameOver(g2);
-    }
-  }
+	public boolean wantRestart = false;
+	public boolean ended = false;
 
-  private void drawGame(Graphics2D g2) {
-    double x = OUTERMARGIN;
-    double y = OUTERMARGIN;
-    double width = this.getWidth() - 2 * OUTERMARGIN;
-    double height = this.getHeight() - 2 * OUTERMARGIN;
-    Rectangle2D box = new Rectangle2D.Double(x, y, width, height);
-    g2.setColor(MARGINCOLOR);
-    g2.fill(box);
-    CellPositionToPixelConverter cpx = new CellPositionToPixelConverter(box, viewableMsModel.getDimension(), INNERMARGIN);
-    drawCells(g2, viewableMsModel.getCellsOnBoard(), cpx, colorTheme);
-  }
+	public MsView(Iterable<Player> players) {
+		this.players = players;
+		JPanel buttons = createButtonPanel();
+		statusMessage = new JLabel();
+		statusMessage.setPreferredSize(new Dimension(300, 50));
+		statusMessage.setText("Welcome!");
 
-  /**
-   * Draws the cells of the grid.
-   * 
-   * @param g2        the Graphics2D object used for drawing
-   * @param grid      the grid the cells will be drawn
-   * @param converter the converter used
-   * @param color     the color theme
-   */
-  public static void drawCells(Graphics2D g2, Iterable<GridCell<Character>> grid,
-      CellPositionToPixelConverter converter, ColorTheme color) {
-    for (GridCell<Character> cell : grid) {
-      g2.setColor(color.getCellColor(cell.value()));
-      g2.fill(converter.getBoundsForCell(cell.pos()));
-    }
-  }
+		// make new main window for the game
+		frame = new JFrame();
+		frame.addWindowListener(new WindowAdapter() {
+			@Override
+			public void windowClosing(WindowEvent e) {
+				frame.setVisible(false);
+				ended = true;
+			}
+		});
+		frame.add(statusMessage, BorderLayout.NORTH);
+		frame.add(buttons, BorderLayout.SOUTH);
+		drawGameBoard();
+	}
 
-  private void drawGameOver(Graphics2D g2) {
-    g2.setColor(this.colorTheme.getGameOverColor());
-    g2.fill(getBounds());
-    int fontSize = Math.min(getWidth(), getHeight()) / 7;
-    Font font = new Font("TimesRoman", Font.PLAIN, fontSize);
-    g2.setFont(font);
-    g2.setColor(Color.RED);
-    FontMetrics fm = g2.getFontMetrics();
-    int textWidth = fm.stringWidth("GAME OVER");
-    int textHeight = fm.getHeight();
-    int x = (getWidth() - textWidth) / 2;
-    int y = (getHeight() - textHeight) / 2 + fm.getAscent() - 20;
-    g2.drawString("GAME OVER", x, y);
-  }
+	public void setName(String name) {
+		frame.setTitle(name);
+	}
+
+	/**
+	 * Draws the gameBoard on the JFrame
+	 * and refreshes the rest of the graphics
+	 */
+	private void drawGameBoard() {
+		// add the clickable grid panel
+		frame.doLayout();
+		frame.pack();
+		frame.setVisible(true);
+		frame.validate();
+	}
+
+	/**
+	 * Helper method that creates the button panel
+	 */
+	private JPanel createButtonPanel() {
+		backButton = new JButton();
+		backButton.addActionListener(this);
+		backButton.setText("Back");
+
+		restartButton = new JButton();
+		restartButton.addActionListener(this);
+		restartButton.setText("Restart");
+
+		JPanel buttons = new JPanel();
+		// buttons.setLayout(new BorderLayout());
+		// buttons.add(backButton, BorderLayout.WEST);
+		// buttons.add(restartButton, BorderLayout.EAST);
+		buttons.add(backButton);
+		buttons.add(restartButton);
+		return buttons;
+	}
+
+	// Called whenever a button is pressed
+	@Override
+	public void actionPerformed(ActionEvent e) {
+		// removeClickablePanels();
+		if (e.getSource() == backButton) {
+			ended = true;
+			System.err.println("GameGui has ended game");
+			frame.dispatchEvent(new WindowEvent(frame, WindowEvent.WINDOW_CLOSING));
+			return;
+		}
+		if (e.getSource() == restartButton) {
+			wantRestart = true;
+			return;
+		}
+		drawGameBoard();
+	}
+
+	public void removeClickablePanels() {
+		if (board != null && board.getParent() != null) {
+			board.getParent().remove(board);
+		}
+	}
+
+	@Override
+	public void displayMessage(String message) {
+		statusMessage.setText(message);
+	}
+
+	@Override
+	public void display(GameBoard board) {
+		// remake the game board in case the number of rows or columns has changed
+		removeClickablePanels();
+		this.board = new ClickableGrid(board, players, getColors());
+		frame.add("Center", this.board);
+		frame.setMinimumSize(new Dimension(100 * board.numColumns(), 100 * board.numRows() + 100));
+		drawGameBoard();
+	}
+
+	/**
+	 * This method reports the last grid cell that was clicked by the user.
+	 * 
+	 * @return
+	 */
+	public Move getMove() {
+		List<Location> selectedPanels = board.getSelectedPanels();
+		if (selectedPanels.size() < 2)
+			return null;
+		Move move = new Move(selectedPanels);
+		return move;
+	}
+
+	public Location getLocation() {
+		List<Location> selectedPanels = board.getSelectedPanels();
+		if (selectedPanels.isEmpty())
+			return null;
+		Location loc = selectedPanels.get(0);
+		return loc;
+	}
+
+	/**
+	 * Maps from Piece values to colors
+	 *
+	 * @param pieceAt The piece to be drawn
+	 * @return The color that this GUI implementation associates with the provided
+	 *         piece
+	 */
+	protected List<Color> getColors() {
+		Color[] colors = { Color.BLUE, Color.RED };
+		return Arrays.asList(colors);
+	}
+
 }
