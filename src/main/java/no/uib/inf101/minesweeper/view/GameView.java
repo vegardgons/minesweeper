@@ -22,7 +22,6 @@ import javax.swing.WindowConstants;
 import no.uib.inf101.grid.Location;
 import no.uib.inf101.grid.Move;
 import no.uib.inf101.minesweeper.model.GameBoard;
-import no.uib.inf101.minesweeper.model.GameBoard;
 import no.uib.inf101.minesweeper.model.Graphics;
 import no.uib.inf101.minesweeper.player.Player;
 
@@ -33,7 +32,7 @@ import no.uib.inf101.minesweeper.player.Player;
  *
  * @author Martin Vatshelle - martin.vatshelle@uib.no
  */
-public class MsView implements ActionListener, Graphics {
+public class GameView implements ActionListener, Graphics {
 
 	private JButton backButton; // Button to go back to end the game and go back to main menu
 	private JButton restartButton; // Button to restart the game
@@ -45,7 +44,7 @@ public class MsView implements ActionListener, Graphics {
 	public boolean wantRestart = false;
 	public boolean ended = false;
 
-	public MsView(Iterable<Player> players) {
+	public GameView() {
 		this.players = players;
 		JPanel buttons = createButtonPanel();
 		statusMessage = new JLabel();

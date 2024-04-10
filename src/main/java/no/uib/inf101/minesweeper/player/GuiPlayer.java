@@ -3,7 +3,7 @@ import javax.swing.JOptionPane;
 
 import no.uib.inf101.grid.Location;
 import no.uib.inf101.grid.Move;
-import no.uib.inf101.minesweeper.view.MsView;
+import no.uib.inf101.minesweeper.view.GameView;
 import no.uib.inf101.minesweeper.model.Game;
 import no.uib.inf101.minesweeper.model.MultiMoveGame;
 import no.uib.inf101.minesweeper.model.SingleMoveGame;
@@ -27,9 +27,9 @@ public class GuiPlayer extends AbstractPlayer {
 
 	@Override
 	public <T> T getMove(Game<T> game) {
-		MsView gui;
+		GameView gui;
 		try {
-			gui = (MsView) game.getGraphics();
+			gui = (GameView) game.getGraphics();
 		} catch (Exception e1) {
 			throw new IllegalArgumentException("GuiPlayer can not play without a GUI");
 		}

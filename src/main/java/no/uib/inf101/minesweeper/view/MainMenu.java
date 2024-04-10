@@ -16,7 +16,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
-import no.uib.inf101.minesweeper.model.MsModel;
+import no.uib.inf101.minesweeper.model.GameModel;
 import no.uib.inf101.minesweeper.player.GameEndedException;
 import no.uib.inf101.minesweeper.player.GuiPlayer;
 import no.uib.inf101.minesweeper.player.Player;
@@ -38,7 +38,7 @@ public class MainMenu implements ActionListener {
 	private final JButton playButton; // Button to start new minesweeper game
 	private final JFrame frame;
 	public Game<?> game;
-	public MsView gui;
+	public GameView gui;
 	boolean start;
 
 	public MainMenu() {
@@ -49,10 +49,10 @@ public class MainMenu implements ActionListener {
 		// make panel for game buttons
 		JPanel buttons = new JPanel();
 		buttons.setLayout(new BoxLayout(buttons, BoxLayout.Y_AXIS));
-		buttons.setBorder(new EmptyBorder(10, 10, 30, 10));
+		buttons.setBorder(new EmptyBorder(10, 10, 20, 10));
 
-		// add one button for each game
-		playButton = addButton(buttons, "Play");
+		// add button for starting the game
+		playButton = addButton(buttons, "Start game");
 
 		// add buttons to the window
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -75,7 +75,7 @@ public class MainMenu implements ActionListener {
 		button.addActionListener(this);
 		button.setAlignmentX(Component.CENTER_ALIGNMENT);
 		button.setBorder(new RoundedBorder(20)); // 10 is the radius
-		buttons.add(Box.createRigidArea(new Dimension(20, 20)));
+		buttons.add(Box.createRigidArea(new Dimension(400, 300)));
 		buttons.add(button);
 		return button;
 	}
@@ -84,14 +84,13 @@ public class MainMenu implements ActionListener {
 	// that gets called when buttons are clicked.
 	@Override
 	public void actionPerformed(ActionEvent e) {
-		if (game != null) {
-			System.err.println("Game is in progress, only one game at the time is possible.");
+    /** if (game != null) {
+			System.err.println("Game is in progress");
 			return;
 		}
 
 		Iterable<Player> players = getPlayers();
-		MsView graphics = new MsView(players);
-
+		GameView graphics = new GameView(players);
 		if (e.getSource() == playButton) {
 			game = new ConnectFour(graphics, players);
 		}
@@ -103,7 +102,17 @@ public class MainMenu implements ActionListener {
 			gui.wantRestart = false;
 			start = true;
 			graphics.display(game.getGameBoard());
-		}
+		}*/
+    GameView graphics = new GameView();
+		if (e.getSource() == playButton) {
+      System.out.println("start game");
+      new GameModel(gui);
+      gui = graphics;
+			gui.ended = false;
+			gui.wantRestart = false;
+			start = true;
+			graphics.display(game.getGameBoard());
+    }
 	}
 
 	/**
@@ -115,7 +124,6 @@ public class MainMenu implements ActionListener {
 		List<Player> players = new ArrayList<>();
 		// add player1
 		players.add(new GuiPlayer('X'));
-
 		// add player2
 		if (promptMultiplayer()) {
 			players.add(new GuiPlayer('O'));

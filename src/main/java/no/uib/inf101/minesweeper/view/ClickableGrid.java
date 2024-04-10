@@ -32,7 +32,7 @@ public class ClickableGrid extends JPanel {
 
 	private static final long serialVersionUID = 8755882090377973497L;
 	private MouseAdapter adapter;
-	private Grid<MsPanel> clickablePanels; // clickable grid for user input
+	private Grid<GamePanel> clickablePanels; // clickable grid for user input
 	private GameBoard board;
 	/**
 	 * Location of panel most recently clicked
@@ -117,7 +117,7 @@ public class ClickableGrid extends JPanel {
 	 */
 	private void makeClickablePanels() {
 		for (Location loc : board.locations()) {
-			MsPanel pan = new MsPanel(adapter);
+			GamePanel pan = new GamePanel(adapter);
 			clickablePanels.set(loc, pan);
 			add(pan);
 		}
@@ -136,7 +136,7 @@ public class ClickableGrid extends JPanel {
 		return selectedPanels;
 	}
 
-	public void setSelected(MsPanel panel) {
+	public void setSelected(GamePanel panel) {
 		if (panel == null)
 			throw new NullPointerException("GamePanel is null.");
 		if (!clickablePanels.contains(panel))
@@ -161,7 +161,7 @@ public class ClickableGrid extends JPanel {
 		public void mousePressed(MouseEvent me) {
 			if (clickablePanels.contains(me.getSource())) {
 				try {
-					MsPanel currentPanel = (MsPanel) me.getSource();
+					GamePanel currentPanel = (GamePanel) me.getSource();
 					Location currentLocation = clickablePanels.locationOf(currentPanel);
 					// Check if panel has been previously selected
 					if (selectedPanels.contains(currentLocation)) {
