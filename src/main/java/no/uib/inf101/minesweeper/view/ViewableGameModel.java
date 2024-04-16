@@ -5,7 +5,6 @@ import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.grid.GridCell;
 import no.uib.inf101.grid.GridDimension;
 import no.uib.inf101.minesweeper.model.GameState;
-import no.uib.inf101.minesweeper.model.GameBoard;
 
 /** Represents a minesweeper model that can be viewed. */
 public interface ViewableGameModel {

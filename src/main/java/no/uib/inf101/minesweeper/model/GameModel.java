@@ -13,7 +13,6 @@ public class GameModel implements ViewableGameModel {
 
   public GameModel(GameBoard board) {
     this.board = board;
-
     this.gameState = GameState.ACTIVE_GAME;
   }
 
@@ -34,6 +33,9 @@ public class GameModel implements ViewableGameModel {
 
   @Override
   public void revealCell(CellPosition pos) {
+    if (gameState == GameState.GAME_OVER) {
+      return;
+    }
     Cell cell = board.get(pos);
     if (cell.isRevealed() || cell.isFlagged()) {
       return;

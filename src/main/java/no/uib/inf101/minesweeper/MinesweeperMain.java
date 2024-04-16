@@ -2,7 +2,6 @@ package no.uib.inf101.minesweeper;
 
 import javax.swing.JFrame;
 
-import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.minesweeper.model.GameBoard;
 import no.uib.inf101.minesweeper.model.GameModel;
 import no.uib.inf101.minesweeper.view.ClickableGrid;
