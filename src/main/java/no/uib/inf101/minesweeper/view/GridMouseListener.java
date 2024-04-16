@@ -1,5 +1,6 @@
 package no.uib.inf101.minesweeper.view;
 
+import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 
@@ -7,9 +8,8 @@ import javax.swing.SwingUtilities;
 
 import no.uib.inf101.grid.CellPosition;
 
-public class GridMouseListener implements MouseListener {
-  private int row;
-  private int column;
+public class GridMouseListener extends MouseAdapter {
+
   private CellPosition pos;
 
   public GridMouseListener(CellPosition pos) {
@@ -20,8 +20,13 @@ public class GridMouseListener implements MouseListener {
   public void mouseClicked(MouseEvent e) {
     if (SwingUtilities.isLeftMouseButton(e)) {
       System.out.println("Left click");
+   
+
+
+
+
     } else if (SwingUtilities.isRightMouseButton(e)) {
-      System.out.println("Right click");
+      System.out.println("Flagging cell at " + pos);
     }
   }
 

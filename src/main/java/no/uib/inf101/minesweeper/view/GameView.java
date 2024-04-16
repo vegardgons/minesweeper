@@ -8,6 +8,8 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.geom.Rectangle2D;
 import javax.swing.JPanel;
+
+import no.uib.inf101.grid.Cell;
 import no.uib.inf101.grid.GridCell;
 import no.uib.inf101.minesweeper.model.GameState;
 
@@ -64,9 +66,9 @@ public class GameView extends JPanel {
    * @param converter the converter used
    * @param color     the color theme
    */
-  public static void drawCells(Graphics2D g2, Iterable<GridCell<Character>> grid,
+  public static void drawCells(Graphics2D g2, Iterable<GridCell<Cell>> grid,
       CellPositionToPixelConverter converter, ColorTheme color) {
-    for (GridCell<Character> cell : grid) {
+    for (GridCell<Cell> cell : grid) {
       g2.setColor(color.getCellColor(cell.value()));
       g2.fill(converter.getBoundsForCell(cell.pos()));
     }

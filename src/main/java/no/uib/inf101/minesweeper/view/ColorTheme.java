@@ -2,6 +2,8 @@ package no.uib.inf101.minesweeper.view;
 
 import java.awt.Color;
 
+import no.uib.inf101.grid.Cell;
+
 /** Interface that defines the color theme for the game. */
 public interface ColorTheme {
 
@@ -13,7 +15,7 @@ public interface ColorTheme {
    * @throws IllegalArgumentException if there is no available color for
    *                                  the specified character
    */
-  Color getCellColor(char ch);
+  Color getCellColor(Cell cell);
 
   /**
    * Gets the frame color of the board.

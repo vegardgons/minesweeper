@@ -1,9 +1,10 @@
 package no.uib.inf101.minesweeper.model;
 
+import no.uib.inf101.grid.Cell;
+import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.grid.GridCell;
 import no.uib.inf101.grid.GridDimension;
 import no.uib.inf101.minesweeper.view.ViewableGameModel;
-
 
 public class GameModel implements ViewableGameModel {
 
@@ -22,7 +23,7 @@ public class GameModel implements ViewableGameModel {
   }
 
   @Override
-  public Iterable<GridCell<Character>> getCellsOnBoard() {
+  public Iterable<GridCell<Cell>> getCellsOnBoard() {
     return this.board;
   }
 
@@ -32,8 +33,26 @@ public class GameModel implements ViewableGameModel {
   }
 
   @Override
-  public GameBoard getBoard() {
-    return this.board;
+  public void revealCell(CellPosition pos) {
+    Cell cell = board.get(pos);
+    if (cell.isRevealed() || cell.isFlagged()) {
+      return;
+    }
+    cell.reveal();
+
+    if (cell.hasBomb()) {
+      gameState = GameState.GAME_OVER;
+      System.out.println("Game over!");
+    } else {
+      System.out.println("Revealed cell at " + pos);
+      int count = cell.getAdjacentBombs();
+      if (count == 0) {
+        for (CellPosition neighbour : board.getNeighbours(pos)) {
+          revealCell(neighbour);
+        }
+      }
+    }
+
   }
 
 }
