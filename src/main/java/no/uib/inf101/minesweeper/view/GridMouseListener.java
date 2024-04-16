@@ -7,21 +7,26 @@ import java.awt.event.MouseListener;
 import javax.swing.SwingUtilities;
 
 import no.uib.inf101.grid.CellPosition;
+import no.uib.inf101.minesweeper.model.GameModel;
 
 public class GridMouseListener extends MouseAdapter {
 
   private CellPosition pos;
+  private GameModel model;
 
-  public GridMouseListener(CellPosition pos) {
+  public GridMouseListener(GameModel model, CellPosition pos) {
+    this.model = model;
     this.pos = pos;
+    
   }
 
   @Override
   public void mouseClicked(MouseEvent e) {
     if (SwingUtilities.isLeftMouseButton(e)) {
       System.out.println("Left click");
-   
-
+      System.out.println("model is: " + model);
+      model.revealCell(pos);
+      
 
 
 

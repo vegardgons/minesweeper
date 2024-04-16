@@ -41,12 +41,23 @@ public class Grid<E> implements IGrid<E> {
       grid = new ArrayList<GridCell<E>>();
       for (int row = 0; row < rows; row++) {
         for (int col = 0; col < cols; col++) {
-          grid.add(new GridCell<>(new CellPosition(row, col), defaultValue));
+          E cell = createNewCell();
+          grid.add(new GridCell<>(new CellPosition(row, col), cell));
         }
       }
     }
     return grid.iterator();
   }
+
+  // This method assumes you're working specifically with Cells; adjust as necessary for other types
+@SuppressWarnings("unchecked")
+private E createNewCell() {
+    if (defaultValue instanceof Cell) {
+        Cell defaultCell = (Cell) defaultValue;
+        return (E) new Cell(defaultCell.hasBomb()); // Modify this if the Cell constructor needs different handling
+    }
+    return defaultValue; // Fallback for non-Cell types, adjust logic as needed
+}
 
   @Override
   public void set(CellPosition pos, E value) {

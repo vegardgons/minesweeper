@@ -21,20 +21,24 @@ import no.uib.inf101.minesweeper.model.GameModel;
 public class ClickableGrid extends JPanel {
 
   private GameBoard board;
+  private GameModel model;
 
   public ClickableGrid(GameBoard board, GameModel model) {
     this.board = board;
+    this.model = model;
     setLayout(new GridLayout(board.rows(), board.cols()));
     setBorder(new EmptyBorder(10, 10, 10, 10)); // Add a 10-pixel margin to all sides
     this.setFocusable(true);
     this.setPreferredSize(new Dimension(600, 600));
+    createButtons();
   }
 
   public void createButtons() {
     for (GridCell<Cell> cell : board) {
       JPanel button = new JPanel();
       button.setBorder(BorderFactory.createLineBorder(Color.BLACK)); // Add border to cells
-      button.addMouseListener(new GridMouseListener(cell.pos()));
+      button.addMouseListener(new GridMouseListener(model ,cell.pos()));
+      System.out.println("Model is: " + model);
       add(button);
     }
   }
