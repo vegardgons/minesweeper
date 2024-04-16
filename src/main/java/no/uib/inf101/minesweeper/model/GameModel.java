@@ -2,15 +2,15 @@ package no.uib.inf101.minesweeper.model;
 
 import no.uib.inf101.grid.GridCell;
 import no.uib.inf101.grid.GridDimension;
-import no.uib.inf101.minesweeper.view.ViewableMinesweeperModel;
+import no.uib.inf101.minesweeper.view.ViewableGameModel;
 
 
-public class MinesweeperModel implements ViewableMinesweeperModel {
+public class GameModel implements ViewableGameModel {
 
-  private MinesweeperBoard board;
+  private GameBoard board;
   private GameState gameState;
 
-  public MinesweeperModel(MinesweeperBoard board) {
+  public GameModel(GameBoard board) {
     this.board = board;
 
     this.gameState = GameState.ACTIVE_GAME;
@@ -29,6 +29,11 @@ public class MinesweeperModel implements ViewableMinesweeperModel {
   @Override
   public GameState getGameState() {
     return this.gameState;
+  }
+
+  @Override
+  public GameBoard getBoard() {
+    return this.board;
   }
 
 }

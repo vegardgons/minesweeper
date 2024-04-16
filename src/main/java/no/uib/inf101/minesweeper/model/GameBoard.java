@@ -3,9 +3,9 @@ package no.uib.inf101.minesweeper.model;
 import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.grid.Grid;
 
-public class MinesweeperBoard extends Grid<Character> {
+public class GameBoard extends Grid<Character> {
 
-  public MinesweeperBoard(int rows, int cols) {
+  public GameBoard(int rows, int cols) {
     super(rows, cols, '-');
   }
   

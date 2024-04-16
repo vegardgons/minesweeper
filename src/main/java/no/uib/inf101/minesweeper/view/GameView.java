@@ -12,9 +12,9 @@ import no.uib.inf101.grid.GridCell;
 import no.uib.inf101.minesweeper.model.GameState;
 
 /** Represents the visuals for tetris. */
-public class MinesweeperView extends JPanel {
+public class GameView extends JPanel {
 
-  private ViewableMinesweeperModel minesweeperGrid;
+  private ViewableGameModel minesweeperGrid;
   private ColorTheme colorTheme;
   private static final Color MARGINCOLOR = Color.LIGHT_GRAY;
   private static final double OUTERMARGIN = 5;
@@ -23,14 +23,14 @@ public class MinesweeperView extends JPanel {
   /**
    * Creates a TetrisView with a specified grid.
    * 
-   * @param tetrisGrid the grid to be displayed
+   * @param minesweeperGrid the grid to be displayed
    */
-  public MinesweeperView(ViewableMinesweeperModel tetrisGrid) {
-    this.minesweeperGrid = tetrisGrid;
+  public GameView(ViewableGameModel minesweeperGrid) {
+    this.minesweeperGrid = minesweeperGrid;
     this.colorTheme = new DefaultColorTheme();
     this.setBackground(colorTheme.getBackgroundColor());
     this.setFocusable(true);
-    this.setPreferredSize(new Dimension(400, 500));
+    this.setPreferredSize(new Dimension(600, 500));
   }
 
   @Override

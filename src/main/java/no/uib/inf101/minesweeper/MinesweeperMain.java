@@ -2,20 +2,25 @@ package no.uib.inf101.minesweeper;
 
 import javax.swing.JFrame;
 
-import no.uib.inf101.minesweeper.model.MinesweeperBoard;
-import no.uib.inf101.minesweeper.model.MinesweeperModel;
-import no.uib.inf101.minesweeper.view.MinesweeperView;
+import no.uib.inf101.minesweeper.model.GameBoard;
+import no.uib.inf101.minesweeper.model.GameModel;
+import no.uib.inf101.minesweeper.view.ClickableGrid;
+
+import no.uib.inf101.minesweeper.view.MainMenu;
+import no.uib.inf101.minesweeper.view.GameView;
+import no.uib.inf101.minesweeper.view.ViewableGameModel;
 
 public class MinesweeperMain {
   public static final String WINDOW_TITLE = "INF101 Minesweeper";
   public static final int WINDOW_SIZE = 600;
 
   public static void main(String[] args) {
-    MinesweeperBoard board = new MinesweeperBoard(30, 30);
-
-
-    MinesweeperModel model = new MinesweeperModel(board);
-    MinesweeperView view = new MinesweeperView(model);
+    GameBoard board = new GameBoard(30, 30);
+    GameModel model = new GameModel(board);
+    ClickableGrid grid = new ClickableGrid(model);
+    grid.createButtons();
+    
+    //GameView view = new GameView(grid);
 
     // The JFrame is the "root" application window.
     // We here set som properties of the main window,
@@ -24,7 +29,7 @@ public class MinesweeperMain {
     frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
     // Here we set which component to view in our window
-    frame.setContentPane(view);
+    frame.setContentPane(grid);
 
     frame.setSize(WINDOW_SIZE, WINDOW_SIZE);
 

@@ -3,9 +3,10 @@ package no.uib.inf101.minesweeper.view;
 import no.uib.inf101.grid.GridCell;
 import no.uib.inf101.grid.GridDimension;
 import no.uib.inf101.minesweeper.model.GameState;
+import no.uib.inf101.minesweeper.model.GameBoard;
 
 /** Represents a minesweeper model that can be viewed. */
-public interface ViewableMinesweeperModel {
+public interface ViewableGameModel {
 
   /**
    * Retrieves the dimensions of the game board
@@ -29,4 +30,6 @@ public interface ViewableMinesweeperModel {
    * @return the game state, either Active or Game Over
    */
   GameState getGameState();
+
+  GameBoard getBoard();
 }
