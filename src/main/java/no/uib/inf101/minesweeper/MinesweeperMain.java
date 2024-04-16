@@ -12,7 +12,7 @@ public class MinesweeperMain {
   //public static final int WINDOW_SIZE = 600;
 
   public static void main(String[] args) {
-    GameBoard board = new GameBoard(2, 2, 1);
+    GameBoard board = new GameBoard(4, 4, 1);
     GameModel model = new GameModel(board);
     ClickableGrid grid = new ClickableGrid(board, model);
 

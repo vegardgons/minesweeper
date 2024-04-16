@@ -16,6 +16,9 @@ public class GridMouseListener extends MouseAdapter {
 
   public GridMouseListener(GameModel model, CellPosition pos) {
     this.model = model;
+    if (pos == null) {
+      throw new IllegalArgumentException("CellPosition cannot be null in listener.");
+  }
     this.pos = pos;
 
   }
@@ -34,6 +37,7 @@ public class GridMouseListener extends MouseAdapter {
 
     } else if (SwingUtilities.isRightMouseButton(e)) {
       System.out.println("Flagging cell at " + pos);
+      model.toggleFlag(pos);
     }
   }
 
