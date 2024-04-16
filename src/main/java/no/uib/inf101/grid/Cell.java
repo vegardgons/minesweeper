@@ -1,6 +1,6 @@
 package no.uib.inf101.grid;
 
-public class Cell {
+public class Cell implements ICell{
   private boolean bomb;
   private boolean revealed;
   private boolean flagged;
@@ -13,37 +13,49 @@ public class Cell {
       this.adjacentBombs = 0;
   }
 
+  @Override
+  public void setBomb(boolean hasBomb) {
+    this.bomb = hasBomb;
+}
+  
   // Check if the cell has a bomb
+  @Override
   public boolean hasBomb() {
       return bomb;
   }
 
   // Check if the cell is revealed
+  @Override
   public boolean isRevealed() {
       return revealed;
   }
 
   // Check if the cell is flagged
+  @Override
   public boolean isFlagged() {
       return flagged;
   }
 
   // Set the cell as revealed
+  @Override
   public void reveal() {
       this.revealed = true;
   }
 
   // Set or unset the flag on the cell
+  @Override
   public void setFlagged(boolean flagged) {
       this.flagged = flagged;
   }
 
   // Get the number of adjacent bombs
+  @Override
   public int getAdjacentBombs() {
       return adjacentBombs;
   }
 
   // Set the number of adjacent bombs (usually set up when initializing the board)
+  @Override
   public void setAdjacentBombs(int count) {
       this.adjacentBombs = count;
   }
