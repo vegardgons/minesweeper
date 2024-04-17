@@ -14,6 +14,7 @@ import java.awt.Image;
 import no.uib.inf101.grid.Cell;
 import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.grid.GridCell;
+import no.uib.inf101.minesweeper.controller.GameController;
 import no.uib.inf101.minesweeper.model.CellState;
 import no.uib.inf101.minesweeper.model.GameBoard;
 import no.uib.inf101.minesweeper.model.GameModel;
@@ -45,7 +46,7 @@ public class GameView extends JPanel implements GameObserver {
     for (GridCell<Cell> cell : board) {
       JButton button = new JButton();
       button.setBorder(BorderFactory.createLineBorder(Color.BLACK));
-      button.addMouseListener(new GridMouseListener(model, cell.pos()));
+      button.addMouseListener(new GameController(model, cell.pos()));
       add(button);
       buttons[cell.pos().row()][cell.pos().col()] = button;
     }

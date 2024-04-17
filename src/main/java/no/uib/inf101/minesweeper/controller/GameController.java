@@ -7,6 +7,7 @@ import javax.swing.SwingUtilities;
 
 import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.minesweeper.model.GameModel;
+import no.uib.inf101.minesweeper.model.GameState;
 
 public class GameController extends MouseAdapter {
 
@@ -20,6 +21,10 @@ public class GameController extends MouseAdapter {
 
   @Override
   public void mouseClicked(MouseEvent e) {
+    if (model.getGameState() == GameState.GAME_OVER) {
+      System.out.println("Cannot interact, game is over.");
+      return;
+    }
     if (SwingUtilities.isLeftMouseButton(e)) {
         model.openCell(pos);
     } else if (SwingUtilities.isRightMouseButton(e)) {
