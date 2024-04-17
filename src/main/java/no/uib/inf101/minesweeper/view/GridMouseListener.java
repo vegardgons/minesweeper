@@ -31,7 +31,7 @@ public class GridMouseListener extends MouseAdapter {
     }
 
     if (SwingUtilities.isLeftMouseButton(e)) {
-      model.revealCell(pos);
+      model.openCell(pos);
 
     } else if (SwingUtilities.isRightMouseButton(e)) {
       model.toggleFlag(pos);

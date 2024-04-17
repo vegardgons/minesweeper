@@ -19,13 +19,13 @@ import no.uib.inf101.minesweeper.model.GameBoard;
 import no.uib.inf101.minesweeper.model.GameModel;
 import no.uib.inf101.minesweeper.model.GameObserver;
 
-public class ClickableGrid extends JPanel implements GameObserver {
+public class GameView extends JPanel implements GameObserver {
 
   private GameBoard board;
   private GameModel model;
   private JButton[][] buttons;
 
-  public ClickableGrid(GameBoard board, GameModel model) {
+  public GameView(GameBoard board, GameModel model) {
     this.board = board;
     this.model = model;
     model.addObserver(this);
@@ -41,13 +41,11 @@ public class ClickableGrid extends JPanel implements GameObserver {
     createButtons();
   }
 
-  public void createButtons() {
-
+  private void createButtons() {
     for (GridCell<Cell> cell : board) {
       JButton button = new JButton();
-      button.setBorder(BorderFactory.createLineBorder(Color.BLACK)); // Add border to cells
+      button.setBorder(BorderFactory.createLineBorder(Color.BLACK));
       button.addMouseListener(new GridMouseListener(model, cell.pos()));
-      System.out.println("Model is: " + model);
       add(button);
       buttons[cell.pos().row()][cell.pos().col()] = button;
     }

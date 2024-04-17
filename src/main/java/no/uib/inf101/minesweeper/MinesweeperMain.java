@@ -4,7 +4,7 @@ import javax.swing.JFrame;
 
 import no.uib.inf101.minesweeper.model.GameBoard;
 import no.uib.inf101.minesweeper.model.GameModel;
-import no.uib.inf101.minesweeper.view.ClickableGrid;
+import no.uib.inf101.minesweeper.view.GameView;
 
 
 public class MinesweeperMain {
@@ -13,7 +13,7 @@ public class MinesweeperMain {
   public static void main(String[] args) {
     GameBoard board = new GameBoard(16, 16, 20);
     GameModel model = new GameModel(board);
-    ClickableGrid grid = new ClickableGrid(board, model);
+    GameView grid = new GameView(board, model);
 
     // The JFrame is the "root" application window.
     // We here set som properties of the main window,

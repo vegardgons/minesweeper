@@ -7,19 +7,18 @@ import no.uib.inf101.grid.Cell;
 import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.grid.GridCell;
 import no.uib.inf101.grid.GridDimension;
+import no.uib.inf101.minesweeper.controller.ControllableGameModel;
 import no.uib.inf101.minesweeper.view.ViewableGameModel;
 
-public class GameModel implements ViewableGameModel {
+public class GameModel implements ViewableGameModel, ControllableGameModel {
 
   private GameBoard board;
   private GameState gameState;
-  private CellState cellState;
   private List<GameObserver> observers = new ArrayList<>();
 
   public GameModel(GameBoard board) {
     this.board = board;
     this.gameState = GameState.ACTIVE_GAME;
-    this.cellState = CellState.UNREVEALED;
   }
 
   public void addObserver(GameObserver observer) {
@@ -48,7 +47,7 @@ public class GameModel implements ViewableGameModel {
   }
 
   @Override
-  public void revealCell(CellPosition pos) {
+  public void openCell(CellPosition pos) {
     if (gameState == GameState.GAME_OVER || pos == null) {
       return;
     }
@@ -68,12 +67,11 @@ public class GameModel implements ViewableGameModel {
       if (count == 0) {
         for (CellPosition neighbour : board.getNeighbours(pos)) {
           if (neighbour != null && !board.get(neighbour).isRevealed() && !board.get(neighbour).isFlagged()) {
-            revealCell(neighbour);
+            openCell(neighbour);
 
           }
         }
       }
-      System.out.println("Revealed cell at " + pos + " with " + count + " adjacent bombs.");
     }
   }
 
@@ -88,6 +86,10 @@ public class GameModel implements ViewableGameModel {
       cell.setFlagged(!cell.isFlagged()); // Toggle flag
       notifyObservers(pos, cell.isFlagged() ? CellState.FLAGGED : CellState.UNREVEALED, 0);
     }
+  }
+
+  public void newGame() {
+    
   }
 
 }

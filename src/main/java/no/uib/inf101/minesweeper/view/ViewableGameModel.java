@@ -1,7 +1,6 @@
 package no.uib.inf101.minesweeper.view;
 
 import no.uib.inf101.grid.Cell;
-import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.grid.GridCell;
 import no.uib.inf101.grid.GridDimension;
 import no.uib.inf101.minesweeper.model.GameState;
@@ -32,19 +31,4 @@ public interface ViewableGameModel {
    */
   GameState getGameState();
 
-  /**
-   * Reveals a cell at the given position.
-   * 
-   * @param pos
-   *            the position of the cell to reveal
-   */
-  void revealCell(CellPosition pos);
-
-  /**
-   * Toggles a flag on a cell at the given position.
-   * 
-   * @param pos
-   *            the position of the cell to toggle flag on
-   */
-  void toggleFlag(CellPosition pos);
 }

@@ -64,7 +64,7 @@ public class GameBoard extends Grid<Cell> {
             result.append("*");
           } else {
             int adjacent = cell.getAdjacentBombs();
-            result.append(adjacent > 0 ? Integer.toString(adjacent) : " ");
+            result.append(adjacent > 0 ? Integer.toString(adjacent) : "");
           }
         } else if (cell.isFlagged()) {
           result.append("F");
