@@ -49,6 +49,7 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
   @Override
   public void openCell(CellPosition pos) {
     if (gameState == GameState.GAME_OVER || pos == null) {
+      
       return;
     }
     Cell cell = board.get(pos);
@@ -60,6 +61,7 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
     if (cell.hasBomb()) {
       gameState = GameState.GAME_OVER;
       notifyObservers(pos, CellState.BOMB, 0);
+      showAllBombs();
       System.out.println("Game over!");
     } else {
       int count = cell.getAdjacentBombs();
@@ -76,6 +78,16 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
   }
 
   
+  private void showAllBombs() {
+    for (GridCell<Cell> cell : board) {
+      Cell bombs = board.get(cell.pos());
+      if (bombs.hasBomb()) {
+        notifyObservers(cell.pos(), CellState.BOMB, bombs.getAdjacentBombs());
+      }
+    }
+    
+  }
+
   @Override
   public void toggleFlag(CellPosition pos) {
     if (gameState == GameState.GAME_OVER) {
