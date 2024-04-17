@@ -76,7 +76,8 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
     }
   }
 
-  private void showAllBombs(CellPosition triggeredPos) {
+  @Override
+  public void showAllBombs(CellPosition triggeredPos) {
     for (GridCell<Cell> cell : board) {
       Cell bombCell = board.get(cell.pos());
       if (bombCell.hasBomb()) {

@@ -21,19 +21,19 @@ public class Cell implements ICell{
   // Check if the cell has a bomb
   @Override
   public boolean hasBomb() {
-      return bomb;
+      return this.bomb;
   }
 
   // Check if the cell is revealed
   @Override
   public boolean isRevealed() {
-      return revealed;
+      return this.revealed;
   }
 
   // Check if the cell is flagged
   @Override
   public boolean isFlagged() {
-      return flagged;
+      return this.flagged;
   }
 
   // Set the cell as revealed
@@ -51,7 +51,7 @@ public class Cell implements ICell{
   // Get the number of adjacent bombs
   @Override
   public int getAdjacentBombs() {
-      return adjacentBombs;
+      return this.adjacentBombs;
   }
 
   // Set the number of adjacent bombs (usually set up when initializing the board)
