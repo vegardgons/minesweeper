@@ -10,6 +10,7 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.Image;
+import java.awt.Toolkit;
 
 import no.uib.inf101.grid.Cell;
 import no.uib.inf101.grid.CellPosition;
@@ -29,8 +30,12 @@ public class ClickableGrid extends JPanel implements GameObserver {
     this.board = board;
     this.model = model;
     model.addObserver(this);
-    buttons = new JButton[board.rows()][board.cols()];
-    setLayout(new GridLayout(board.rows(), board.cols()));
+
+    int rows = board.rows();
+    int cols = board.cols();
+
+    buttons = new JButton[rows][cols];
+    setLayout(new GridLayout(rows, cols));
     setBorder(new EmptyBorder(10, 10, 10, 10)); // Add a 10-pixel margin to all sides
     this.setFocusable(true);
     this.setPreferredSize(new Dimension(600, 600));
@@ -60,8 +65,8 @@ public class ClickableGrid extends JPanel implements GameObserver {
     JButton button = buttons[position.row()][position.col()];
     switch (state) {
       case BOMB:
-      ImageIcon bombIcon = new ImageIcon(getClass().getResource("/bomb.png"));
-      button.setIcon(resizeIcon(bombIcon, button.getWidth()-10, button.getHeight()-10));
+        ImageIcon bombIcon = new ImageIcon(getClass().getResource("/bomb.png"));
+        button.setIcon(resizeIcon(bombIcon, button.getWidth() - 10, button.getHeight() - 10));
         break;
       case REVEALED:
         if (adjacentBombs > 0) {
@@ -69,11 +74,11 @@ public class ClickableGrid extends JPanel implements GameObserver {
         }
         break;
       case FLAGGED:
-      ImageIcon flagIcon = new ImageIcon(getClass().getResource("/flag.png"));
-      button.setIcon(resizeIcon(flagIcon, button.getWidth(), button.getHeight()));
+        ImageIcon flagIcon = new ImageIcon(getClass().getResource("/flag.png"));
+        button.setIcon(resizeIcon(flagIcon, button.getWidth() - 10, button.getHeight() - 10));
         break;
       default:
-        button.setText("");
+        button.setIcon(null);
     }
   }
 }

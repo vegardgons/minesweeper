@@ -39,4 +39,12 @@ public interface ViewableGameModel {
    *            the position of the cell to reveal
    */
   void revealCell(CellPosition pos);
+
+  /**
+   * Toggles a flag on a cell at the given position.
+   * 
+   * @param pos
+   *            the position of the cell to toggle flag on
+   */
+  void toggleFlag(CellPosition pos);
 }

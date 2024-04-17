@@ -11,7 +11,7 @@ public class MinesweeperMain {
   public static final String WINDOW_TITLE = "INF101 Minesweeper";
 
   public static void main(String[] args) {
-    GameBoard board = new GameBoard(16, 16, 40);
+    GameBoard board = new GameBoard(16, 16, 20);
     GameModel model = new GameModel(board);
     ClickableGrid grid = new ClickableGrid(board, model);
 
@@ -27,6 +27,7 @@ public class MinesweeperMain {
     
     // Call these methods to actually display the window
     frame.pack();
+    //frame.setLocationRelativeTo(null);
     frame.setVisible(true);
   }
 

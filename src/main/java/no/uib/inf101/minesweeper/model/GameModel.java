@@ -78,7 +78,7 @@ public class GameModel implements ViewableGameModel {
   }
 
   
-
+  @Override
   public void toggleFlag(CellPosition pos) {
     if (gameState == GameState.GAME_OVER) {
       return;
