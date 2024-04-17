@@ -24,12 +24,15 @@ public class GameView extends JPanel implements GameObserver {
 
   private GameBoard board;
   private GameModel model;
+  private ColorTheme colorTheme;
   private JButton[][] buttons;
 
   public GameView(GameBoard board, GameModel model) {
     this.board = board;
     this.model = model;
-    model.addObserver(this);
+    this.model.addObserver(this);
+
+    this.colorTheme = new DefaultColorTheme();
 
     int rows = board.rows();
     int cols = board.cols();
@@ -37,6 +40,7 @@ public class GameView extends JPanel implements GameObserver {
     buttons = new JButton[rows][cols];
     setLayout(new GridLayout(rows, cols));
     setBorder(new EmptyBorder(10, 10, 10, 10)); // Add a 10-pixel margin to all sides
+    this.setBackground(this.colorTheme.getBackgroundColor());
     this.setFocusable(true);
     this.setPreferredSize(new Dimension(600, 600));
     createButtons();
@@ -46,6 +50,8 @@ public class GameView extends JPanel implements GameObserver {
     for (GridCell<Cell> cell : board) {
       JButton button = new JButton();
       button.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+      button.setBackground(this.colorTheme.getGridColor());
+      button.setOpaque(true);
       button.addMouseListener(new GameController(model, cell.pos()));
       add(button);
       buttons[cell.pos().row()][cell.pos().col()] = button;
@@ -77,6 +83,7 @@ public class GameView extends JPanel implements GameObserver {
     JButton button = buttons[position.row()][position.col()];
     switch (state) {
       case BOMB:
+        button.setBackground(this.colorTheme.getBombColor());
         ImageIcon bombIcon = new ImageIcon(getClass().getResource("/bomb.png"));
         button.setIcon(resizeIcon(bombIcon, button.getWidth() - 10, button.getHeight() - 10));
         break;
@@ -84,8 +91,9 @@ public class GameView extends JPanel implements GameObserver {
         if (adjacentBombs > 0) {
           button.setText(Integer.toString(adjacentBombs));
           button.setForeground(colorByNumber(adjacentBombs));
+          button.setBackground(this.colorTheme.getCellColor());
         } else {
-          button.setText("-");
+          button.setBackground(this.colorTheme.getCellColor());
         }
         break;
       case FLAGGED:
