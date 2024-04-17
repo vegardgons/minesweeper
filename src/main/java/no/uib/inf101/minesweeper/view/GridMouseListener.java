@@ -31,12 +31,9 @@ public class GridMouseListener extends MouseAdapter {
     }
 
     if (SwingUtilities.isLeftMouseButton(e)) {
-      System.out.println("Left click");
-      System.out.println("model is: " + model);
       model.revealCell(pos);
 
     } else if (SwingUtilities.isRightMouseButton(e)) {
-      System.out.println("Flagging cell at " + pos);
       model.toggleFlag(pos);
     }
   }

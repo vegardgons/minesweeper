@@ -9,15 +9,11 @@ import no.uib.inf101.minesweeper.view.ClickableGrid;
 
 public class MinesweeperMain {
   public static final String WINDOW_TITLE = "INF101 Minesweeper";
-  //public static final int WINDOW_SIZE = 600;
 
   public static void main(String[] args) {
-    GameBoard board = new GameBoard(4, 4, 1);
+    GameBoard board = new GameBoard(16, 16, 40);
     GameModel model = new GameModel(board);
     ClickableGrid grid = new ClickableGrid(board, model);
-
-    
-    //GameView view = new GameView(grid);
 
     // The JFrame is the "root" application window.
     // We here set som properties of the main window,
@@ -28,10 +24,9 @@ public class MinesweeperMain {
     // Here we set which component to view in our window
     frame.setContentPane(grid);
 
-    //frame.setSize(WINDOW_SIZE, WINDOW_SIZE);
-
-    frame.pack();
+    
     // Call these methods to actually display the window
+    frame.pack();
     frame.setVisible(true);
   }
 

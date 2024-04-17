@@ -49,33 +49,10 @@ public class ClickableGrid extends JPanel implements GameObserver {
     }
   }
 
-  // Method to display a bomb icon on a cell
-  public void showBomb(CellPosition pos) {
-    ImageIcon bombIcon = new ImageIcon(new ImageIcon("~/uib/inf101.Vegard.G.Gonsholt_minesweeper/resources/bomb.png")
-        .getImage().getScaledInstance(30, 30, Image.SCALE_DEFAULT));
-    buttons[pos.row()][pos.col()].setIcon(bombIcon);
-  }
-
-  public void showNumber(CellPosition pos, int number) {
-    buttons[pos.row()][pos.col()].setText(String.valueOf(number));
-    buttons[pos.row()][pos.col()].setForeground(colorByNumber(number)); // Set the text color based on the number
-  }
-
-  private Color colorByNumber(int number) {
-    switch (number) {
-      case 1:
-        return Color.BLUE;
-      case 2:
-        return Color.GREEN;
-      case 3:
-        return Color.RED;
-      case 4:
-        return new Color(0x000080); // Navy
-      case 5:
-        return new Color(0x800080); // Purple
-      default:
-        return Color.BLACK;
-    }
+  private ImageIcon resizeIcon(ImageIcon icon, int width, int height) {
+    Image img = icon.getImage();
+    Image resizedImage = img.getScaledInstance(width, height, Image.SCALE_SMOOTH);
+    return new ImageIcon(resizedImage);
   }
 
   @Override
@@ -83,19 +60,20 @@ public class ClickableGrid extends JPanel implements GameObserver {
     JButton button = buttons[position.row()][position.col()];
     switch (state) {
       case BOMB:
-        button.setText("B");
+      ImageIcon bombIcon = new ImageIcon(getClass().getResource("/bomb.png"));
+      button.setIcon(resizeIcon(bombIcon, button.getWidth()-10, button.getHeight()-10));
+        break;
       case REVEALED:
         if (adjacentBombs > 0) {
           button.setText(String.valueOf(adjacentBombs));
         }
         break;
       case FLAGGED:
-      
-        button.setText("F");
+      ImageIcon flagIcon = new ImageIcon(getClass().getResource("/flag.png"));
+      button.setIcon(resizeIcon(flagIcon, button.getWidth(), button.getHeight()));
         break;
       default:
-        button.setText("Empty");
-        break;
+        button.setText("");
     }
   }
 }

@@ -24,13 +24,13 @@ public class GameModel implements ViewableGameModel {
 
   public void addObserver(GameObserver observer) {
     observers.add(observer);
-}
+  }
 
-private void notifyObservers(CellPosition pos, CellState state, int adjacentBombs) {
+  private void notifyObservers(CellPosition pos, CellState state, int adjacentBombs) {
     for (GameObserver observer : observers) {
-        observer.updateCell(pos, state, adjacentBombs);
+      observer.updateCell(pos, state, adjacentBombs);
     }
-}
+  }
 
   @Override
   public GridDimension getDimension() {
@@ -49,7 +49,7 @@ private void notifyObservers(CellPosition pos, CellState state, int adjacentBomb
 
   @Override
   public void revealCell(CellPosition pos) {
-    if (gameState == GameState.GAME_OVER ) {
+    if (gameState == GameState.GAME_OVER || pos == null) {
       return;
     }
     Cell cell = board.get(pos);
@@ -63,26 +63,31 @@ private void notifyObservers(CellPosition pos, CellState state, int adjacentBomb
       notifyObservers(pos, CellState.BOMB, 0);
       System.out.println("Game over!");
     } else {
-      System.out.println("Revealed cell at " + pos);
       int count = cell.getAdjacentBombs();
       notifyObservers(pos, CellState.REVEALED, count);
       if (count == 0) {
         for (CellPosition neighbour : board.getNeighbours(pos)) {
-          revealCell(neighbour);
+          if (neighbour != null && !board.get(neighbour).isRevealed() && !board.get(neighbour).isFlagged()) {
+            revealCell(neighbour);
+
+          }
         }
       }
+      System.out.println("Revealed cell at " + pos + " with " + count + " adjacent bombs.");
     }
   }
+
+  
 
   public void toggleFlag(CellPosition pos) {
     if (gameState == GameState.GAME_OVER) {
       return;
-  }
-  Cell cell = board.get(pos);
-  if (!cell.isRevealed()) {
+    }
+    Cell cell = board.get(pos);
+    if (!cell.isRevealed()) {
       cell.setFlagged(!cell.isFlagged()); // Toggle flag
       notifyObservers(pos, cell.isFlagged() ? CellState.FLAGGED : CellState.UNREVEALED, 0);
-  }
+    }
   }
 
 }
