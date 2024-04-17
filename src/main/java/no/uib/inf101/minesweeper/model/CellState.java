@@ -4,5 +4,6 @@ public enum CellState {
   REVEALED,
   FLAGGED,
   UNREVEALED,
+  TRIGGERED,
   BOMB
 }

@@ -49,7 +49,6 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
   @Override
   public void openCell(CellPosition pos) {
     if (gameState == GameState.GAME_OVER || pos == null) {
-      
       return;
     }
     Cell cell = board.get(pos);
@@ -60,8 +59,9 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
 
     if (cell.hasBomb()) {
       gameState = GameState.GAME_OVER;
-      notifyObservers(pos, CellState.BOMB, 0);
-      showAllBombs();
+
+      notifyObservers(pos, CellState.TRIGGERED, 0);
+      showAllBombs(pos);
       System.out.println("Game over!");
     } else {
       int count = cell.getAdjacentBombs();
@@ -70,22 +70,30 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
         for (CellPosition neighbour : board.getNeighbours(pos)) {
           if (neighbour != null && !board.get(neighbour).isRevealed() && !board.get(neighbour).isFlagged()) {
             openCell(neighbour);
-
           }
         }
       }
     }
   }
 
-  
-  private void showAllBombs() {
+  private void showAllBombs(CellPosition triggeredPos) {
+    for (GridCell<Cell> cell : board) {
+      Cell bombCell = board.get(cell.pos());
+      if (bombCell.hasBomb()) {
+        CellState state = cell.pos().equals(triggeredPos) ? CellState.TRIGGERED : CellState.BOMB;
+        notifyObservers(cell.pos(), state, bombCell.getAdjacentBombs());
+      }
+    }
+  }
+
+  private void showAllBomb2s(CellPosition triggeredPos) {
     for (GridCell<Cell> cell : board) {
       Cell bombs = board.get(cell.pos());
       if (bombs.hasBomb()) {
         notifyObservers(cell.pos(), CellState.BOMB, bombs.getAdjacentBombs());
       }
     }
-    
+
   }
 
   @Override
@@ -101,7 +109,7 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
   }
 
   public void newGame() {
-    
+
   }
 
 }

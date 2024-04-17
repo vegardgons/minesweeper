@@ -32,17 +32,17 @@ public class GameView extends JPanel implements GameObserver {
     this.model = model;
     this.model.addObserver(this);
 
-    this.colorTheme = new DefaultColorTheme();
-
     int rows = board.rows();
     int cols = board.cols();
-
     buttons = new JButton[rows][cols];
     setLayout(new GridLayout(rows, cols));
     setBorder(new EmptyBorder(10, 10, 10, 10)); // Add a 10-pixel margin to all sides
+
+    this.colorTheme = new DefaultColorTheme();
     this.setBackground(this.colorTheme.getBackgroundColor());
     this.setFocusable(true);
     this.setPreferredSize(new Dimension(600, 600));
+
     createButtons();
   }
 
@@ -66,26 +66,43 @@ public class GameView extends JPanel implements GameObserver {
 
   private Color colorByNumber(int number) {
     switch (number) {
-        case 1: return Color.BLUE;
-        case 2: return Color.GREEN;
-        case 3: return Color.RED;
-        case 4: return new Color(0x000080); // Navy
-        case 5: return new Color(0x800080); // Purple
-        case 6: return Color.CYAN;
-        case 7: return Color.BLACK;
-        case 8: return Color.GRAY;
-        default: return Color.DARK_GRAY;
+      case 1:
+        return Color.BLUE;
+      case 2:
+        return Color.GREEN;
+      case 3:
+        return Color.RED;
+      case 4:
+        return new Color(0x000080); // Navy
+      case 5:
+        return new Color(0x800080); // Purple
+      case 6:
+        return Color.CYAN;
+      case 7:
+        return Color.BLACK;
+      case 8:
+        return Color.GRAY;
+      default:
+        return Color.DARK_GRAY;
     }
-}
+  }
+
+  private void setBombIcon(JButton button) {
+    ImageIcon bombIcon = new ImageIcon(getClass().getResource("/bomb.png"));
+    button.setIcon(resizeIcon(bombIcon, button.getWidth() - 10, button.getHeight() - 10));
+  }
 
   @Override
   public void updateCell(CellPosition position, CellState state, int adjacentBombs) {
     JButton button = buttons[position.row()][position.col()];
     switch (state) {
-      case BOMB:
+      case TRIGGERED:
         button.setBackground(this.colorTheme.getBombColor());
-        ImageIcon bombIcon = new ImageIcon(getClass().getResource("/bomb.png"));
-        button.setIcon(resizeIcon(bombIcon, button.getWidth() - 10, button.getHeight() - 10));
+        setBombIcon(button);
+        break;
+      case BOMB:
+        button.setBackground(this.colorTheme.getGridColor());
+        setBombIcon(button);
         break;
       case REVEALED:
         if (adjacentBombs > 0) {
