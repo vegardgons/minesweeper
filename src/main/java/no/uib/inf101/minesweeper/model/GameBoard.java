@@ -59,15 +59,8 @@ public class GameBoard extends Grid<Cell> {
     for (int row = 0; row < rows(); row++) {
       for (int col = 0; col < cols(); col++) {
         Cell cell = get(new CellPosition(row, col));
-        if (cell.isRevealed()) {
-          if (cell.hasBomb()) {
-            result.append("*");
-          } else {
-            int adjacent = cell.getAdjacentBombs();
-            result.append(adjacent > 0 ? Integer.toString(adjacent) : "");
-          }
-        } else if (cell.isFlagged()) {
-          result.append("F");
+        if (cell.hasBomb()) {
+          result.append("*");
         } else {
           result.append("-");
         }
