@@ -86,16 +86,6 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
     }
   }
 
-  private void showAllBomb2s(CellPosition triggeredPos) {
-    for (GridCell<Cell> cell : board) {
-      Cell bombs = board.get(cell.pos());
-      if (bombs.hasBomb()) {
-        notifyObservers(cell.pos(), CellState.BOMB, bombs.getAdjacentBombs());
-      }
-    }
-
-  }
-
   @Override
   public void toggleFlag(CellPosition pos) {
     if (gameState == GameState.GAME_OVER) {
