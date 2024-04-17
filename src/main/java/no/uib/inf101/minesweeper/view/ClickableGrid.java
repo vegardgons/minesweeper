@@ -10,7 +10,6 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.Image;
-import java.awt.Toolkit;
 
 import no.uib.inf101.grid.Cell;
 import no.uib.inf101.grid.CellPosition;
@@ -60,6 +59,20 @@ public class ClickableGrid extends JPanel implements GameObserver {
     return new ImageIcon(resizedImage);
   }
 
+  private Color colorByNumber(int number) {
+    switch (number) {
+        case 1: return Color.BLUE;
+        case 2: return Color.GREEN;
+        case 3: return Color.RED;
+        case 4: return new Color(0x000080); // Navy
+        case 5: return new Color(0x800080); // Purple
+        case 6: return Color.CYAN;
+        case 7: return Color.BLACK;
+        case 8: return Color.GRAY;
+        default: return Color.DARK_GRAY;
+    }
+}
+
   @Override
   public void updateCell(CellPosition position, CellState state, int adjacentBombs) {
     JButton button = buttons[position.row()][position.col()];
@@ -70,7 +83,10 @@ public class ClickableGrid extends JPanel implements GameObserver {
         break;
       case REVEALED:
         if (adjacentBombs > 0) {
-          button.setText(String.valueOf(adjacentBombs));
+          button.setText(Integer.toString(adjacentBombs));
+          button.setForeground(colorByNumber(adjacentBombs));
+        } else {
+          button.setText("-");
         }
         break;
       case FLAGGED:
