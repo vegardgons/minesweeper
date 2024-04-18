@@ -7,9 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import no.uib.inf101.grid.Cell;
 import no.uib.inf101.grid.CellPosition;
-import no.uib.inf101.grid.GridCell;
 
 public class GameModelTest {
 
