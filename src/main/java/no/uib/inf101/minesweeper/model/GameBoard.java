@@ -20,7 +20,7 @@ public class GameBoard extends Grid<Cell> {
     initialize();
   }
 
-  public void initialize() {
+  private void initialize() {
     for (int row = 0; row < rows(); row++) {
       for (int col = 0; col < cols(); col++) {
         set(new CellPosition(row, col), new Cell(false));

@@ -4,15 +4,20 @@ import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.Image;
+import java.awt.Insets;
 
 import no.uib.inf101.grid.Cell;
 import no.uib.inf101.grid.CellPosition;
@@ -31,7 +36,6 @@ public class GameView extends JPanel implements GameObserver {
   private JButton[][] buttons;
   private JPanel overlayPanel;
   private JLabel messageLabel;
-  private JButton playAgainButton;
 
   public GameView(GameBoard board, GameModel model) {
     this.board = board;
@@ -43,14 +47,18 @@ public class GameView extends JPanel implements GameObserver {
   private void initializeUI() {
     int rows = board.rows();
     int cols = board.cols();
+
     this.buttons = new JButton[rows][cols];
     setLayout(new GridLayout(rows, cols));
     setBorder(new EmptyBorder(10, 10, 10, 10));
     this.colorTheme = new DefaultColorTheme();
     this.setBackground(this.colorTheme.getBackgroundColor());
-    this.setFocusable(true);
-    this.setPreferredSize(new Dimension(600, 600));
+   
+
     createButtons();
+    
+    
+    
 } 
 
   private void createButtons() {
@@ -64,6 +72,7 @@ public class GameView extends JPanel implements GameObserver {
       this.buttons[cell.pos().row()][cell.pos().col()] = button;
     }
   }
+
 
   private ImageIcon resizeIcon(ImageIcon icon, int width, int height) {
     Image img = icon.getImage();
@@ -131,23 +140,6 @@ public class GameView extends JPanel implements GameObserver {
     }
   }
 
-  private void setupOverlay() {
-        overlayPanel = new JPanel();
-        overlayPanel.setLayout(new BoxLayout(overlayPanel, BoxLayout.Y_AXIS));
-        overlayPanel.setOpaque(false);
-
-        messageLabel = new JLabel("", SwingConstants.CENTER);
-        messageLabel.setForeground(Color.WHITE);
-
-        playAgainButton = new JButton("Play Again");
-        playAgainButton.addActionListener(e -> model.newGame());
-
-        overlayPanel.add(messageLabel);
-        overlayPanel.add(playAgainButton);
-        overlayPanel.setVisible(false);
-
-        add(overlayPanel); // Add the overlay panel on top of the grid
-    }
 
     private void disableButtons() {
       for (JButton[] buttonRow : buttons) {
