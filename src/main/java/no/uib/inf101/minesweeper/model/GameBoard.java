@@ -17,6 +17,15 @@ public class GameBoard extends Grid<Cell> {
   public GameBoard(int rows, int cols, int totalMines) {
     super(rows, cols, new Cell(false)); // Initialize with a default Cell that has no bomb
     this.totalMines = totalMines;
+    initialize();
+  }
+
+  public void initialize() {
+    for (int row = 0; row < rows(); row++) {
+      for (int col = 0; col < cols(); col++) {
+        set(new CellPosition(row, col), new Cell(false));
+      }
+    }
     placeMines();
     calculateAdjacentMines();
   }
@@ -29,12 +38,13 @@ public class GameBoard extends Grid<Cell> {
             int col = random.nextInt(cols());
             CellPosition pos = new CellPosition(row, col);
             Cell cell = get(pos);
-            if (!cell.hasBomb()) {  // Ensure not placing a mine on an already mined cell
+            if (!cell.hasBomb()) { 
                 cell.setBomb(true);
                 minesPlaced++;
             }
         }
     }
+
   private void calculateAdjacentMines() {
     for (int row = 0; row < rows(); row++) {
       for (int col = 0; col < cols(); col++) {
@@ -78,7 +88,7 @@ public class GameBoard extends Grid<Cell> {
     return neighbours;
   }
 
-  public CellPosition getNeighbour(GridDirection dir, CellPosition pos) {
+  private CellPosition getNeighbour(GridDirection dir, CellPosition pos) {
     int newRow = pos.row() + dir.getDx();
     int newCol = pos.col() + dir.getDy();
     CellPosition newPos = new CellPosition(newRow, newCol);
@@ -88,5 +98,7 @@ public class GameBoard extends Grid<Cell> {
     }
     return null; // or throw an exception, or handle however you prefer
   }
+
+  
 
 }

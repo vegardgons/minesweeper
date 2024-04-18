@@ -6,17 +6,10 @@ import java.util.List;
 
 public class Grid<E> implements IGrid<E> {
 
-  int rows;
-  int cols;
-  E defaultValue;
-  List<GridCell<E>> grid;
-
-  public Grid(int rows, int cols) {
-    this.rows = rows;
-    this.cols = cols;
-    this.defaultValue = null;
-    iterator();
-  }
+  private final int rows;
+  private final int cols;
+  private final E defaultValue;
+  private List<GridCell<E>> grid;
 
   public Grid(int rows, int cols, E defaultValue) {
     this.rows = rows;
@@ -41,7 +34,7 @@ public class Grid<E> implements IGrid<E> {
       grid = new ArrayList<GridCell<E>>();
       for (int row = 0; row < rows; row++) {
         for (int col = 0; col < cols; col++) {
-          E cell = createNewCell();
+          E cell = defaultValue;
           grid.add(new GridCell<>(new CellPosition(row, col), cell));
         }
       }
@@ -49,15 +42,6 @@ public class Grid<E> implements IGrid<E> {
     return grid.iterator();
   }
 
-  // This method assumes you're working specifically with Cells; adjust as necessary for other types
-@SuppressWarnings("unchecked")
-private E createNewCell() {
-    if (defaultValue instanceof Cell) {
-        Cell defaultCell = (Cell) defaultValue;
-        return (E) new Cell(defaultCell.hasBomb()); // Modify this if the Cell constructor needs different handling
-    }
-    return defaultValue; // Fallback for non-Cell types, adjust logic as needed
-}
 
   @Override
   public void set(CellPosition pos, E value) {
@@ -87,5 +71,7 @@ private E createNewCell() {
     }
     return false;
   }
+
+
 
 }

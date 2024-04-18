@@ -17,7 +17,7 @@ public class GridTest {
   
   @Test
   void gridTestGetRowsAndCols() {
-    IGrid<Integer> grid = new Grid<>(3, 2);
+    IGrid<Integer> grid = new Grid<>(3, 2, 0);
     assertEquals(3, grid.rows());
     assertEquals(2, grid.cols());
   }
@@ -59,7 +59,7 @@ public class GridTest {
   
   @Test
   void gridNullsInDefaultConstructor() {
-    IGrid<String> grid = new Grid<>(3, 2);
+    IGrid<String> grid = new Grid<>(3, 2, null);
     
     assertEquals(null, grid.get(new CellPosition(0, 0)));
     assertEquals(null, grid.get(new CellPosition(2, 1)));
