@@ -17,12 +17,11 @@ public class GameMainFrame extends JFrame {
   private JButton playAgainButton;
 
   public GameMainFrame(GameBoard board, GameModel model) {
-        super();
+        super("INF101 Minesweeper");
         this.board = board;
         this.model = model;
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(700, 600);  // Adjust the size to fit the sidebar
-
         // Layout setup
         setLayout(new BorderLayout());
 
