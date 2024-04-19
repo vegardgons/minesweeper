@@ -40,4 +40,8 @@ public interface ColorTheme {
    */
   Color getGameOverColor();
 
+  
+  Color getWinColor();
+
+
 }

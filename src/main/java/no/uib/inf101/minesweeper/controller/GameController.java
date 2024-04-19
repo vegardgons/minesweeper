@@ -24,19 +24,20 @@ public class GameController extends MouseAdapter {
 
   @Override
   public void mouseClicked(MouseEvent e) {
-    if (model.getGameState() == GameState.GAME_OVER) {
+    if (this.model.getGameState() == GameState.GAME_OVER || this.model.getGameState() == GameState.GAME_WON) {
       System.out.println("Cannot interact, game is over.");
       return;
     }
 
     JButton button = (JButton) e.getSource();
-    CellPosition pos = view.getPosFromButton(button);
+    CellPosition pos = this.view.getPosFromButton(button);
 
     if (SwingUtilities.isLeftMouseButton(e)) {
-      model.openCell(pos);
+      this.model.openCell(pos);
     } else if (SwingUtilities.isRightMouseButton(e)) {
-      model.toggleFlag(pos);
+      this.model.toggleFlag(pos);
     }
+    this.view.repaint();
   }
 
 }

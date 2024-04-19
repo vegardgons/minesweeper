@@ -33,7 +33,7 @@ public class GameBoard extends Grid<Cell> {
   private void placeMines() {
         Random random = new Random();
         int minesPlaced = 0;
-        while (minesPlaced < totalMines) {
+        while (minesPlaced < this.totalMines) {
             int row = random.nextInt(rows());
             int col = random.nextInt(cols());
             CellPosition pos = new CellPosition(row, col);
@@ -43,6 +43,10 @@ public class GameBoard extends Grid<Cell> {
                 minesPlaced++;
             }
         }
+    }
+
+    public int getTotalMines() {
+        return this.totalMines;
     }
 
   private void calculateAdjacentMines() {

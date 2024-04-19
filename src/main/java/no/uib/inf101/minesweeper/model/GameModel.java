@@ -15,18 +15,21 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
   private GameBoard board;
   private GameState gameState;
   private List<GameObserver> observers = new ArrayList<>();
+  private int totalNonBombCells;
+  private int nonBombCellsRevealed = 0;
 
   public GameModel(GameBoard board) {
     this.board = board;
     this.gameState = GameState.ACTIVE_GAME;
+    this.totalNonBombCells = this.board.rows() * this.board.cols() - this.board.getTotalMines();
   }
 
   public void addObserver(GameObserver observer) {
-    observers.add(observer);
+    this.observers.add(observer);
   }
 
   private void notifyObservers(CellPosition pos, CellState state, int adjacentBombs) {
-    for (GameObserver observer : observers) {
+    for (GameObserver observer : this.observers) {
       observer.updateCell(pos, state, adjacentBombs);
     }
   }
@@ -48,39 +51,64 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
 
   @Override
   public void openCell(CellPosition pos) {
-    if (gameState == GameState.GAME_OVER || gameState == GameState.GAME_WON) {
-      
+    if (this.gameState != GameState.ACTIVE_GAME) {
       return;
     }
-    Cell cell = board.get(pos);
+    Cell cell = this.board.get(pos);
     if (cell.isRevealed() || cell.isFlagged()) {
       return;
     }
     cell.reveal();
 
     if (cell.hasBomb()) {
-      gameState = GameState.GAME_OVER;
+      this.gameState = GameState.GAME_OVER;
 
       notifyObservers(pos, CellState.TRIGGERED, 0);
       showAllBombs(pos);
       System.out.println("Game over!");
     } else {
+      nonBombCellsRevealed++;
       int count = cell.getAdjacentBombs();
       notifyObservers(pos, CellState.REVEALED, count);
       if (count == 0) {
-        for (CellPosition neighbour : board.getNeighbours(pos)) {
-          if (neighbour != null && !board.get(neighbour).isRevealed() && !board.get(neighbour).isFlagged()) {
-            openCell(neighbour);
-          }
-        }
+        autoRevealNeighbors(pos);
+      }
+      if (checkWin() && this.gameState == GameState.ACTIVE_GAME) {
+        this.gameState = GameState.GAME_WON;
+        flagAllBombs();
+        System.out.println("You won!");
+        return;
+      }
+
+    }
+  }
+
+  private void flagAllBombs() {
+    for (GridCell<Cell> cell : this.board) {
+      Cell bombCell = board.get(cell.pos());
+      if (bombCell.hasBomb() && !bombCell.isFlagged()) {
+        bombCell.setFlagged(true);
+        notifyObservers(cell.pos(), CellState.FLAGGED, 0);
+      }
+    }
+  }
+
+  private boolean checkWin() {
+    return this.nonBombCellsRevealed == this.totalNonBombCells;
+  }
+
+  private void autoRevealNeighbors(CellPosition pos) {
+    for (CellPosition neighbor : this.board.getNeighbours(pos)) {
+      if (neighbor != null && !this.board.get(neighbor).isRevealed() && !this.board.get(neighbor).isFlagged()) {
+        openCell(neighbor);
       }
     }
   }
 
   @Override
   public void showAllBombs(CellPosition triggeredPos) {
-    for (GridCell<Cell> cell : board) {
-      Cell bombCell = board.get(cell.pos());
+    for (GridCell<Cell> cell : this.board) {
+      Cell bombCell = this.board.get(cell.pos());
       if (bombCell.hasBomb()) {
         CellState state = cell.pos().equals(triggeredPos) ? CellState.TRIGGERED : CellState.BOMB;
         notifyObservers(cell.pos(), state, bombCell.getAdjacentBombs());
@@ -90,10 +118,10 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
 
   @Override
   public void toggleFlag(CellPosition pos) {
-    if (gameState == GameState.GAME_OVER) {
+    if (this.gameState == GameState.GAME_OVER) {
       return;
     }
-    Cell cell = board.get(pos);
+    Cell cell = this.board.get(pos);
     if (!cell.isRevealed()) {
       cell.setFlagged(!cell.isFlagged()); // Toggle flag
       notifyObservers(pos, cell.isFlagged() ? CellState.FLAGGED : CellState.UNREVEALED, 0);
@@ -101,7 +129,7 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
   }
 
   public void newGame() {
-    
+
   }
 
 }

@@ -1,5 +1,7 @@
 package no.uib.inf101.minesweeper.model;
 
+import java.awt.Graphics2D;
+
 import no.uib.inf101.grid.CellPosition;
 
 /**
@@ -18,14 +20,4 @@ public interface GameObserver {
    * @param adjacentBombs The number of adjacent bombs to the cell.
    */
   void updateCell(CellPosition position, CellState state, int adjacentBombs);
-
-  /**
-   * Draws the game won state.
-   */
-  void drawGameWon();
-
-  /**
-   * Draws the game over state.
-   */
-  void drawGameOver();
 }

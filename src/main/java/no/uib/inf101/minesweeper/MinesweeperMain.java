@@ -10,9 +10,9 @@ import no.uib.inf101.minesweeper.model.GameModel;
 import no.uib.inf101.minesweeper.view.GameView;
 
 public class MinesweeperMain {
-  public static void main(String[] args) {
+  public static void main(String[] args) {  
 
-    GameBoard board = new GameBoard(10, 10, 15); // Assuming you have 15 mines
+    GameBoard board = new GameBoard(10, 10, 1); // Assuming you have 15 mines
 
     // Create the game model with initial parameters
     GameModel model = new GameModel(board); // Assuming you have 15 mines

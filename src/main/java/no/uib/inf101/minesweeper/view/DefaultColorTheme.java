@@ -28,5 +28,10 @@ public class DefaultColorTheme implements ColorTheme {
   public Color getGameOverColor() {
     return Color.BLACK;
   }
-  
+
+  @Override
+  public Color getWinColor() {
+    return Color.BLUE;
+  }
+
 }
