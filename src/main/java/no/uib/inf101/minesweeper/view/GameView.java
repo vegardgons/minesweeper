@@ -1,23 +1,17 @@
 package no.uib.inf101.minesweeper.view;
 
 import javax.swing.BorderFactory;
-import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
-import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
-import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.Image;
-import java.awt.Insets;
+import java.awt.event.ActionListener;
+import java.awt.event.MouseListener;
 
 import no.uib.inf101.grid.Cell;
 import no.uib.inf101.grid.CellPosition;
@@ -47,32 +41,26 @@ public class GameView extends JPanel implements GameObserver {
   private void initializeUI() {
     int rows = board.rows();
     int cols = board.cols();
-
     this.buttons = new JButton[rows][cols];
     setLayout(new GridLayout(rows, cols));
     setBorder(new EmptyBorder(10, 10, 10, 10));
     this.colorTheme = new DefaultColorTheme();
     this.setBackground(this.colorTheme.getBackgroundColor());
-   
 
     createButtons();
-    
-    
-    
-} 
+  }
 
   private void createButtons() {
     for (GridCell<Cell> cell : board) {
       JButton button = new JButton();
+      this.buttons[cell.pos().row()][cell.pos().col()] = button;
       button.setBorder(BorderFactory.createLineBorder(Color.BLACK));
       button.setBackground(this.colorTheme.getGridColor());
       button.setOpaque(true);
-      button.addMouseListener(new GameController(model, cell.pos()));
       add(button);
-      this.buttons[cell.pos().row()][cell.pos().col()] = button;
+      
     }
   }
-
 
   private ImageIcon resizeIcon(ImageIcon icon, int width, int height) {
     Image img = icon.getImage();
@@ -115,12 +103,12 @@ public class GameView extends JPanel implements GameObserver {
       case TRIGGERED:
         button.setBackground(this.colorTheme.getBombColor());
         setBombIcon(button);
-        
+
         break;
       case BOMB:
         button.setBackground(this.colorTheme.getCellColor());
         setBombIcon(button);
-        
+
         break;
       case REVEALED:
         if (adjacentBombs > 0) {
@@ -140,13 +128,12 @@ public class GameView extends JPanel implements GameObserver {
     }
   }
 
-
-    private void disableButtons() {
-      for (JButton[] buttonRow : buttons) {
-          for (JButton button : buttonRow) {
-              button.setEnabled(false);
-          }
+  private void disableButtons() {
+    for (JButton[] buttonRow : buttons) {
+      for (JButton button : buttonRow) {
+        button.setEnabled(false);
       }
+    }
   }
 
   @Override
@@ -163,5 +150,23 @@ public class GameView extends JPanel implements GameObserver {
     disableButtons();
   }
 
-  
+  public void addMouseListener(MouseListener listener) {
+    for (JButton[] buttonRow : buttons) {
+      for (JButton button : buttonRow) {
+        button.addMouseListener(listener);        
+      }
+    }
+  }
+
+  public CellPosition getPosFromButton(JButton button) {
+    for (int row = 0; row < buttons.length; row++) {
+      for (int col = 0; col < buttons[row].length; col++) {
+        if (buttons[row][col] == button) {
+          return new CellPosition(row, col);
+        }
+      }
+    }
+    return null;
+  }
+
 }
