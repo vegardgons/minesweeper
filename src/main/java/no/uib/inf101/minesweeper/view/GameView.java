@@ -28,13 +28,13 @@ import no.uib.inf101.minesweeper.model.GameState;
 public class GameView extends JPanel implements GameObserver {
 
   private GameBoard board;
-  private GameModel model;
+  private ViewableGameModel model;
   private ColorTheme colorTheme;
   private JButton[][] buttons;
 
-  public GameView(GameBoard board, GameModel model) {
-    this.board = board;
+  public GameView(ViewableGameModel model) {
     this.model = model;
+    this.board = model.getBoard();
     this.model.addObserver(this);
     initializeUI();
   }

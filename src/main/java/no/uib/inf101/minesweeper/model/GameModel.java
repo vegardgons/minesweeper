@@ -6,8 +6,8 @@ import java.util.List;
 import no.uib.inf101.grid.Cell;
 import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.grid.GridCell;
-import no.uib.inf101.grid.GridDimension;
 import no.uib.inf101.minesweeper.controller.ControllableGameModel;
+import no.uib.inf101.minesweeper.view.GameView;
 import no.uib.inf101.minesweeper.view.ViewableGameModel;
 
 public class GameModel implements ViewableGameModel, ControllableGameModel {
@@ -24,20 +24,10 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
     this.totalNonBombCells = this.board.rows() * this.board.cols() - this.board.getTotalMines();
   }
 
-  public void addObserver(GameObserver observer) {
-    this.observers.add(observer);
-  }
-
   private void notifyObservers(CellPosition pos, CellState state, int adjacentBombs) {
     for (GameObserver observer : this.observers) {
       observer.updateCell(pos, state, adjacentBombs);
     }
-  }
-
-
-  @Override
-  public Iterable<GridCell<Cell>> getCellsOnBoard() {
-    return this.board;
   }
 
   @Override
@@ -127,5 +117,16 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
   public void newGame() {
 
   }
+
+  @Override
+  public void addObserver(GameObserver observer) {
+    this.observers.add(observer);
+  }
+
+  @Override
+  public GameBoard getBoard() {
+    return this.board;
+  }
+
 
 }

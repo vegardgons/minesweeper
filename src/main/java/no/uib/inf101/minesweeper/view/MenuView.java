@@ -13,21 +13,19 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
+import no.uib.inf101.minesweeper.controller.GameController;
 import no.uib.inf101.minesweeper.model.GameBoard;
 import no.uib.inf101.minesweeper.model.GameModel;
 
 public class MenuView implements ActionListener{
 
-  private GameBoard board;
-  private GameModel model;
   private final JButton startButton;
   private JFrame frame;
 
   public MenuView() {
     frame = new JFrame();
 		frame.setTitle("Game menu");
-    System.out.println(this.model);
-    System.out.println(this.board);
+    
     JPanel buttons = new JPanel();
     buttons.setLayout(new BoxLayout(buttons, BoxLayout.Y_AXIS));
 		buttons.setBorder(new EmptyBorder(10, 10, 30, 10));
@@ -42,7 +40,17 @@ public class MenuView implements ActionListener{
   @Override
   public void actionPerformed(ActionEvent e) {
     if (e.getSource() == startButton) {
-      new GameView(board, model);
+      System.out.println("Start game");
+      frame.dispose();
+      GameBoard board = new GameBoard(16, 16, 2);
+      GameModel model = new GameModel(board);
+      GameView view = new GameView(model);
+      new GameController(model, view);
+      JFrame gameFrame = new JFrame("Minesweeper");
+      gameFrame.setContentPane(view);
+      gameFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+      gameFrame.pack();
+      gameFrame.setVisible(true);
     }
   }
 
@@ -60,7 +68,7 @@ public class MenuView implements ActionListener{
 		button.setFont(new Font("Arial", Font.PLAIN, 40));
 		button.addActionListener(this);
 		button.setAlignmentX(Component.CENTER_ALIGNMENT);
-		button.setBorder(new RoundedBorder(20)); // 10 is the radius
+		button.setBorder(new RoundedBorder(20));
 		buttons.add(Box.createRigidArea(new Dimension(20, 20)));
 		buttons.add(button);
 		return button;
