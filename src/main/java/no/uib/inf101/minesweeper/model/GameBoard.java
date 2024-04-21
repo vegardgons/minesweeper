@@ -21,8 +21,8 @@ public class GameBoard extends Grid<Cell> {
   }
 
   private void initialize() {
-    for (int row = 0; row < rows(); row++) {
-      for (int col = 0; col < cols(); col++) {
+    for (int row = 0; row < this.rows(); row++) {
+      for (int col = 0; col < this.cols(); col++) {
         set(new CellPosition(row, col), new Cell(false));
       }
     }
@@ -34,8 +34,8 @@ public class GameBoard extends Grid<Cell> {
         Random random = new Random();
         int minesPlaced = 0;
         while (minesPlaced < this.totalMines) {
-            int row = random.nextInt(rows());
-            int col = random.nextInt(cols());
+            int row = random.nextInt(this.rows());
+            int col = random.nextInt(this.cols());
             CellPosition pos = new CellPosition(row, col);
             Cell cell = get(pos);
             if (!cell.hasBomb()) { 
@@ -50,8 +50,8 @@ public class GameBoard extends Grid<Cell> {
     }
 
   private void calculateAdjacentMines() {
-    for (int row = 0; row < rows(); row++) {
-      for (int col = 0; col < cols(); col++) {
+    for (int row = 0; row < this.rows(); row++) {
+      for (int col = 0; col < this.cols(); col++) {
         CellPosition pos = new CellPosition(row, col);
         Cell cell = get(pos);
         if (!cell.hasBomb()) {
@@ -70,8 +70,8 @@ public class GameBoard extends Grid<Cell> {
 
   public String prettyString() {
     StringBuilder result = new StringBuilder();
-    for (int row = 0; row < rows(); row++) {
-      for (int col = 0; col < cols(); col++) {
+    for (int row = 0; row < this.rows(); row++) {
+      for (int col = 0; col < this.cols(); col++) {
         Cell cell = get(new CellPosition(row, col));
         if (cell.hasBomb()) {
           result.append("*");
@@ -100,7 +100,7 @@ public class GameBoard extends Grid<Cell> {
     if (positionIsOnGrid(newPos)) {
       return new CellPosition(newRow, newCol);
     }
-    return null; // or throw an exception, or handle however you prefer
+    return null;
   }
 
   

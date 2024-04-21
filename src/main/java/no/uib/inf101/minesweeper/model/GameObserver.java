@@ -1,7 +1,5 @@
 package no.uib.inf101.minesweeper.model;
 
-import java.awt.Graphics2D;
-
 import no.uib.inf101.grid.CellPosition;
 
 /**

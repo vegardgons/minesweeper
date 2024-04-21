@@ -31,7 +31,7 @@ public class DefaultColorTheme implements ColorTheme {
 
   @Override
   public Color getWinColor() {
-    return Color.BLUE;
+    return Color.GREEN;
   }
 
 }

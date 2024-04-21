@@ -24,7 +24,7 @@ public class GameController extends MouseAdapter {
 
   @Override
   public void mouseClicked(MouseEvent e) {
-    if (this.model.getGameState() == GameState.GAME_OVER || this.model.getGameState() == GameState.GAME_WON) {
+    if (this.model.getGameState() == GameState.GAME_LOST || this.model.getGameState() == GameState.GAME_WON) {
       System.out.println("Cannot interact, game is over.");
       return;
     }

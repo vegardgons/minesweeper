@@ -36,7 +36,7 @@ public class GameModelTest {
 
     model.openCell(bombCell);
     assertTrue(board.get(bombCell).isRevealed());
-    assertEquals(GameState.GAME_OVER, model.getGameState());
+    assertEquals(GameState.GAME_LOST, model.getGameState());
   }
 
   @Test

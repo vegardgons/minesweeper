@@ -14,6 +14,7 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.GridLayout;
 import java.awt.Image;
+import java.awt.Menu;
 import java.awt.event.MouseListener;
 
 import no.uib.inf101.grid.Cell;
@@ -40,27 +41,26 @@ public class GameView extends JPanel implements GameObserver {
   }
 
   private void initializeUI() {
-    int rows = board.rows();
-    int cols = board.cols();
+    int rows = this.board.rows();
+    int cols = this.board.cols();
     this.buttons = new JButton[rows][cols];
     setLayout(new GridLayout(rows, cols));
-    setBorder(new EmptyBorder(10, 10, 10, 10));
+    setBorder(new EmptyBorder(80, 10, 10, 10));
     this.colorTheme = new DefaultColorTheme();
     this.setBackground(this.colorTheme.getBackgroundColor());
-    this.setPreferredSize(new Dimension(600, 600));
-
+    this.setPreferredSize(new Dimension(600, 670));
     createButtons();
+    
   }
 
   private void createButtons() {
-    for (GridCell<Cell> cell : board) {
+    for (GridCell<Cell> cell : this.board) {
       JButton button = new JButton();
       this.buttons[cell.pos().row()][cell.pos().col()] = button;
       button.setBorder(BorderFactory.createLineBorder(Color.BLACK));
       button.setBackground(this.colorTheme.getGridColor());
       button.setOpaque(true);
       add(button);
-
     }
   }
 
@@ -130,42 +130,40 @@ public class GameView extends JPanel implements GameObserver {
     }
   }
 
-  private void disableButtons() {
-    for (JButton[] buttonRow : buttons) {
-      for (JButton button : buttonRow) {
-        button.setEnabled(false);
-        
-      }
-    }
-  }
+  
+
+
 
 
   @Override
   protected void paintComponent(Graphics g) {
     super.paintComponent(g);
     Graphics2D g2 = (Graphics2D) g;
-    if (model.getGameState() == GameState.GAME_WON) {
-      gameWon(g2);
+    if (this.model.getGameState() == GameState.GAME_WON) {
+      gameEnd(g2, "You won");
+    }
+    if (this.model.getGameState() == GameState.GAME_LOST) {
+      gameEnd(g2, "You lost");
     }
   }
   
-  public void gameWon(Graphics2D g2) {
-    int fontSize = Math.min(getWidth(), getHeight()) / 7;
-    Font font = new Font("TimesRoman", Font.PLAIN, fontSize);
+  public void gameEnd(Graphics2D g2, String message) {
+    if (this.model.getGameState() == GameState.GAME_WON) {
+      this.setBackground(this.colorTheme.getWinColor());
+    }
+    Font font = new Font("TimesRoman", Font.BOLD, 30);
     g2.setFont(font);
-    g2.setColor(Color.GREEN);
+    g2.setColor(Color.BLACK);
     FontMetrics fm = g2.getFontMetrics();
-    int textWidth = fm.stringWidth("YOU WIN");
-    int textHeight = fm.getHeight();
+    int textWidth = fm.stringWidth(message);
     int x = (getWidth() - textWidth) / 2;
-    int y = (getHeight() - textHeight) / 2 + fm.getAscent() - 20;
-    g2.drawString("YOU WIN", x, y);
+    g2.drawString(message, x, 60);
   }
 
 
 
   public void addMouseListener(MouseListener listener) {
-    for (JButton[] buttonRow : buttons) {
+    for (JButton[] buttonRow : this.buttons) {
       for (JButton button : buttonRow) {
         button.addMouseListener(listener);
       }
@@ -173,9 +171,9 @@ public class GameView extends JPanel implements GameObserver {
   }
 
   public CellPosition getPosFromButton(JButton button) {
-    for (int row = 0; row < buttons.length; row++) {
-      for (int col = 0; col < buttons[row].length; col++) {
-        if (buttons[row][col] == button) {
+    for (int row = 0; row < this.buttons.length; row++) {
+      for (int col = 0; col < this.buttons[row].length; col++) {
+        if (this.buttons[row][col] == button) {
           return new CellPosition(row, col);
         }
       }

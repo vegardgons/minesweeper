@@ -61,7 +61,7 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
     cell.reveal();
 
     if (cell.hasBomb()) {
-      this.gameState = GameState.GAME_OVER;
+      this.gameState = GameState.GAME_LOST;
 
       notifyObservers(pos, CellState.TRIGGERED, 0);
       showAllBombs(pos);
@@ -85,7 +85,7 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
 
   private void flagAllBombs() {
     for (GridCell<Cell> cell : this.board) {
-      Cell bombCell = board.get(cell.pos());
+      Cell bombCell = this.board.get(cell.pos());
       if (bombCell.hasBomb() && !bombCell.isFlagged()) {
         bombCell.setFlagged(true);
         notifyObservers(cell.pos(), CellState.FLAGGED, 0);
@@ -118,7 +118,7 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
 
   @Override
   public void toggleFlag(CellPosition pos) {
-    if (this.gameState == GameState.GAME_OVER) {
+    if (this.gameState == GameState.GAME_LOST) {
       return;
     }
     Cell cell = this.board.get(pos);
