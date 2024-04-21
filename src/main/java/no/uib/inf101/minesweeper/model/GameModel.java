@@ -51,7 +51,7 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
 
       notifyObservers(pos, CellState.TRIGGERED, 0);
       showAllBombs(pos);
-      System.out.println("Game over!");
+      System.out.println("You lost!");
     } else {
       nonBombCellsRevealed++;
       int count = cell.getAdjacentBombs();
