@@ -37,7 +37,6 @@ public class MenuView implements ActionListener{
 		frame.add(buttons);
 		frame.pack();
 		frame.setVisible(true);
-    
   }
 
   @Override

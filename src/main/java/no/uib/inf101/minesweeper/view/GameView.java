@@ -14,7 +14,6 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.GridLayout;
 import java.awt.Image;
-import java.awt.Menu;
 import java.awt.event.MouseListener;
 
 import no.uib.inf101.grid.Cell;
@@ -45,10 +44,10 @@ public class GameView extends JPanel implements GameObserver {
     int cols = this.board.cols();
     this.buttons = new JButton[rows][cols];
     setLayout(new GridLayout(rows, cols));
-    setBorder(new EmptyBorder(80, 10, 10, 10));
+    setBorder(new EmptyBorder(60, 10, 10, 10));
     this.colorTheme = new DefaultColorTheme();
     this.setBackground(this.colorTheme.getBackgroundColor());
-    this.setPreferredSize(new Dimension(600, 670));
+    this.setPreferredSize(new Dimension(600, 650));
     createButtons();
     
   }
@@ -117,6 +116,7 @@ public class GameView extends JPanel implements GameObserver {
           button.setText(Integer.toString(adjacentBombs));
           button.setForeground(colorByNumber(adjacentBombs));
           button.setBackground(this.colorTheme.getCellColor());
+          button.setFont(new Font("TimesRoman", Font.PLAIN , 30));
         } else {
           button.setBackground(this.colorTheme.getCellColor());
         }
@@ -130,11 +130,6 @@ public class GameView extends JPanel implements GameObserver {
     }
   }
 
-  
-
-
-
-
   @Override
   protected void paintComponent(Graphics g) {
     super.paintComponent(g);
@@ -147,21 +142,20 @@ public class GameView extends JPanel implements GameObserver {
     }
   }
   
-  public void gameEnd(Graphics2D g2, String message) {
+  private void gameEnd(Graphics2D g2, String message) {
     if (this.model.getGameState() == GameState.GAME_WON) {
-      this.setBackground(this.colorTheme.getWinColor());
+      this.setBackground(this.colorTheme.getBackgroundWinColor());
     }
-    Font font = new Font("TimesRoman", Font.BOLD, 30);
+    Font font = new Font("TimesRoman", Font.BOLD, 40);
     g2.setFont(font);
     g2.setColor(Color.BLACK);
     FontMetrics fm = g2.getFontMetrics();
     int textWidth = fm.stringWidth(message);
     int x = (getWidth() - textWidth) / 2;
-    g2.drawString(message, x, 60);
+    g2.drawString(message, x, 50);
   }
 
-
-
+  @Override
   public void addMouseListener(MouseListener listener) {
     for (JButton[] buttonRow : this.buttons) {
       for (JButton button : buttonRow) {

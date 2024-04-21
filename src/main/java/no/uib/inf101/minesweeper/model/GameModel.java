@@ -34,10 +34,6 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
     }
   }
 
-  @Override
-  public GridDimension getDimension() {
-    return this.board;
-  }
 
   @Override
   public Iterable<GridCell<Cell>> getCellsOnBoard() {

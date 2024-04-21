@@ -2,19 +2,10 @@ package no.uib.inf101.minesweeper.view;
 
 import no.uib.inf101.grid.Cell;
 import no.uib.inf101.grid.GridCell;
-import no.uib.inf101.grid.GridDimension;
 import no.uib.inf101.minesweeper.model.GameState;
 
 /** Represents a minesweeper model that can be viewed. */
 public interface ViewableGameModel {
-
-  /**
-   * Retrieves the dimensions of the game board
-   * 
-   * @return a GridDimension -object representing the dimensions of the
-   *         game board.
-   */
-  GridDimension getDimension();
 
   /**
    * Gets the cells on the board.

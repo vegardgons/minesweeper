@@ -23,14 +23,9 @@ public class DefaultColorTheme implements ColorTheme {
   public Color getGridColor() {
     return Color.LIGHT_GRAY;
   }
-
+  
   @Override
-  public Color getGameOverColor() {
-    return Color.BLACK;
-  }
-
-  @Override
-  public Color getWinColor() {
+  public Color getBackgroundWinColor() {
     return Color.GREEN;
   }
 

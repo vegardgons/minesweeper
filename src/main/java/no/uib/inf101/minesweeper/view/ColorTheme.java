@@ -34,14 +34,11 @@ public interface ColorTheme {
   Color getGridColor();
 
   /**
-   * Get the color of the game over screen.
+   * Get the background color of the win screen.
    * 
-   * @return the game over color
+   * @return the win color
    */
-  Color getGameOverColor();
-
-  
-  Color getWinColor();
+  Color getBackgroundWinColor();
 
 
 }
