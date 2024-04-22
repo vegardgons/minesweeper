@@ -45,16 +45,18 @@ public class MenuView implements ActionListener {
   @Override
   public void actionPerformed(ActionEvent e) {
     frame.dispose();
-    GameBoard board = new GameBoard(9, 9, 10);
-    if (e.getSource() == intermediateButton) {
+    GameBoard board = null;
+    if (e.getSource() == easyButton) {
+      System.out.println("Set gamemode to easy");
+      board = new GameBoard(9, 9, 10);
+    } else if (e.getSource() == intermediateButton) {
       System.out.println("Set gamemode to intermediate");
       board = new GameBoard(16, 16, 40);
 
     } else if (e.getSource() == expertButton) {
       System.out.println("Set gamemode to expert");
-      board = new GameBoard(22, 22, 99);
+      board = new GameBoard(22, 22, 90);
     }
-    System.out.println("Set gamemode to easy");
     GameModel model = new GameModel(board);
     GameView view = new GameView(model);
     new GameController(model, view);

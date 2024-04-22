@@ -7,7 +7,6 @@ import no.uib.inf101.grid.Cell;
 import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.grid.GridCell;
 import no.uib.inf101.minesweeper.controller.ControllableGameModel;
-import no.uib.inf101.minesweeper.view.GameView;
 import no.uib.inf101.minesweeper.view.ViewableGameModel;
 
 public class GameModel implements ViewableGameModel, ControllableGameModel {
@@ -40,6 +39,9 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
     if (this.gameState != GameState.ACTIVE_GAME) {
       return;
     }
+
+    this.board.firstClick(pos);
+
     Cell cell = this.board.get(pos);
     if (cell.isRevealed() || cell.isFlagged()) {
       return;
@@ -127,6 +129,5 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
   public GameBoard getBoard() {
     return this.board;
   }
-
 
 }

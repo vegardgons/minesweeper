@@ -13,6 +13,7 @@ import no.uib.inf101.grid.Grid;
 public class GameBoard extends Grid<Cell> {
 
   private int totalMines;
+  private boolean minesPlaced = false;
 
   public GameBoard(int rows, int cols, int totalMines) {
     super(rows, cols, new Cell(false)); // Initialize with a default Cell that has no bomb
@@ -26,28 +27,37 @@ public class GameBoard extends Grid<Cell> {
         set(new CellPosition(row, col), new Cell(false));
       }
     }
-    placeMines();
-    calculateAdjacentMines();
   }
 
-  private void placeMines() {
-        Random random = new Random();
-        int minesPlaced = 0;
-        while (minesPlaced < this.totalMines) {
-            int row = random.nextInt(this.rows());
-            int col = random.nextInt(this.cols());
-            CellPosition pos = new CellPosition(row, col);
-            Cell cell = get(pos);
-            if (!cell.hasBomb()) { 
-                cell.setBomb(true);
-                minesPlaced++;
-            }
-        }
+  public void firstClick(CellPosition firstClickPos) {
+    if (!minesPlaced) {
+      placeMines(firstClickPos);
+      calculateAdjacentMines();
+      minesPlaced = true;
     }
+  }
 
-    public int getTotalMines() {
-        return this.totalMines;
+  private void placeMines(CellPosition firstClickPos) {
+    Random random = new Random();
+    System.out.println("3");
+    Collection<CellPosition> excludedPositions = getNeighbours(firstClickPos);
+    excludedPositions.add(firstClickPos);
+    int minesToPlace = 0;
+    while (minesToPlace < this.totalMines) {
+      int row = random.nextInt(this.rows());
+      int col = random.nextInt(this.cols());
+      CellPosition pos = new CellPosition(row, col);
+      Cell cell = get(pos);
+      if (!excludedPositions.contains(pos) && !cell.hasBomb()) {
+        cell.setBomb(true);
+        minesToPlace++;
+      }
     }
+  }
+
+  public int getTotalMines() {
+    return this.totalMines;
+  }
 
   private void calculateAdjacentMines() {
     for (int row = 0; row < this.rows(); row++) {
@@ -102,7 +112,5 @@ public class GameBoard extends Grid<Cell> {
     }
     return null;
   }
-
-  
 
 }
