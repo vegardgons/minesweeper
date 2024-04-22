@@ -113,19 +113,16 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
     }
     Cell cell = this.board.get(pos);
     if (!cell.isRevealed()) {
-      if (this.bombsRemaining == 0) {
-        return;
-      }
-      cell.setFlagged(!cell.isFlagged());
       if (this.bombsRemaining == 0 && !cell.isFlagged()) {
         return;
       }
-      else if (cell.isFlagged() && this.bombsRemaining > 0) {
+      cell.setFlagged(!cell.isFlagged());
+      if (cell.isFlagged() && this.bombsRemaining > 0) {
         bombsRemaining--;
       } else if (!cell.isFlagged()) {
         bombsRemaining++;
       }
-      
+
       notifyObservers(pos, cell.isFlagged() ? CellState.FLAGGED : CellState.UNREVEALED, 0);
     }
   }
