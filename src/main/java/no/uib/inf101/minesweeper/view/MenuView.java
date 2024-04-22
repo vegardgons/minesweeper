@@ -20,8 +20,9 @@ import no.uib.inf101.minesweeper.model.GameModel;
 public class MenuView implements ActionListener {
 
   private final JButton easyButton;
-  private final JButton mediumButton;
-  private final JButton hardButton;
+  private final JButton intermediateButton;
+  private final JButton expertButton;
+
   private JFrame frame;
 
   public MenuView() {
@@ -32,8 +33,8 @@ public class MenuView implements ActionListener {
     buttons.setLayout(new BoxLayout(buttons, BoxLayout.Y_AXIS));
     buttons.setBorder(new EmptyBorder(10, 10, 30, 10));
     this.easyButton = addButton(buttons, "Easy");
-    this.mediumButton = addButton(buttons, "Medium");
-    this.hardButton = addButton(buttons, "Hard");
+    this.intermediateButton = addButton(buttons, "Intermediate");
+    this.expertButton = addButton(buttons, "Expert");
 
     frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     frame.add(buttons);
@@ -43,17 +44,17 @@ public class MenuView implements ActionListener {
 
   @Override
   public void actionPerformed(ActionEvent e) {
-    if (e.getSource() == easyButton) {
-      GameBoard board = new GameBoard(9, 9, 10);
-    } else if (e.getSource() == mediumButton) {
-      System.out.println("Medium");
-      GameBoard board = new GameBoard(16, 16, 40);
-      
-    } else if (e.getSource() == hardButton) {
-      System.out.println("Hard");
-      GameBoard board = new GameBoard(22, 22, 99);
-    }
     frame.dispose();
+    GameBoard board = new GameBoard(9, 9, 10);
+    if (e.getSource() == intermediateButton) {
+      System.out.println("Set gamemode to intermediate");
+      board = new GameBoard(16, 16, 40);
+
+    } else if (e.getSource() == expertButton) {
+      System.out.println("Set gamemode to expert");
+      board = new GameBoard(22, 22, 99);
+    }
+    System.out.println("Set gamemode to easy");
     GameModel model = new GameModel(board);
     GameView view = new GameView(model);
     new GameController(model, view);
