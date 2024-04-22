@@ -25,17 +25,12 @@ public interface ControllableGameModel {
   void openCell(CellPosition pos);
 
   /**
-   * Shows all bombs on the board.
-   * 
-   * @param position the position of the cell that was clicked
-   */
-  void showAllBombs(CellPosition position);
-
-  /**
    * Gets the game state.
    * 
    * @return the game state, either Active or Game Over
    */
   GameState getGameState();
+
+  
 
 }

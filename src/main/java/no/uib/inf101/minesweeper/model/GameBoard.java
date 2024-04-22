@@ -10,6 +10,10 @@ import no.uib.inf101.grid.Cell;
 import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.grid.Grid;
 
+/**
+ * Represents a game board for the Minesweeper game.
+ * Extends the Grid class to provide a grid-based structure for the game board.
+ */
 public class GameBoard extends Grid<Cell> {
 
   private int totalMines;
@@ -29,6 +33,7 @@ public class GameBoard extends Grid<Cell> {
     }
   }
 
+  
   public void firstClick(CellPosition firstClickPos) {
     if (!minesPlaced) {
       placeMines(firstClickPos);
@@ -39,7 +44,6 @@ public class GameBoard extends Grid<Cell> {
 
   private void placeMines(CellPosition firstClickPos) {
     Random random = new Random();
-    System.out.println("3");
     Collection<CellPosition> excludedPositions = getNeighbours(firstClickPos);
     excludedPositions.add(firstClickPos);
     int minesToPlace = 0;
@@ -55,6 +59,11 @@ public class GameBoard extends Grid<Cell> {
     }
   }
 
+  /**
+   * Returns the total number of mines on the board.
+   * 
+   * @return the total number of mines
+   */
   public int getTotalMines() {
     return this.totalMines;
   }
@@ -78,6 +87,13 @@ public class GameBoard extends Grid<Cell> {
     }
   }
 
+  /**
+   * Generates a formatted representation of the minesweeper board. Each cell
+   * is represented by a single character, and rows are separated by
+   * newline.
+   * 
+   * @return a string representation of the minesweeper board
+   */
   public String prettyString() {
     StringBuilder result = new StringBuilder();
     for (int row = 0; row < this.rows(); row++) {

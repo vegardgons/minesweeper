@@ -16,11 +16,13 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
   private List<GameObserver> observers = new ArrayList<>();
   private int totalNonBombCells;
   private int nonBombCellsRevealed = 0;
+  private int bombsRemaining;
 
   public GameModel(GameBoard board) {
     this.board = board;
     this.gameState = GameState.ACTIVE_GAME;
     this.totalNonBombCells = this.board.rows() * this.board.cols() - this.board.getTotalMines();
+    this.bombsRemaining = this.board.getTotalMines();
   }
 
   private void notifyObservers(CellPosition pos, CellState state, int adjacentBombs) {
@@ -111,7 +113,19 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
     }
     Cell cell = this.board.get(pos);
     if (!cell.isRevealed()) {
-      cell.setFlagged(!cell.isFlagged()); // Toggle flag
+      if (this.bombsRemaining == 0) {
+        return;
+      }
+      cell.setFlagged(!cell.isFlagged());
+      if (this.bombsRemaining == 0 && !cell.isFlagged()) {
+        return;
+      }
+      else if (cell.isFlagged() && this.bombsRemaining > 0) {
+        bombsRemaining--;
+      } else if (!cell.isFlagged()) {
+        bombsRemaining++;
+      }
+      
       notifyObservers(pos, cell.isFlagged() ? CellState.FLAGGED : CellState.UNREVEALED, 0);
     }
   }
@@ -128,6 +142,11 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
   @Override
   public GameBoard getBoard() {
     return this.board;
+  }
+
+  @Override
+  public int getBombsRemaining() {
+    return this.bombsRemaining;
   }
 
 }

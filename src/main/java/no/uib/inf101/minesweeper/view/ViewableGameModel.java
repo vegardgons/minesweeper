@@ -1,5 +1,6 @@
 package no.uib.inf101.minesweeper.view;
 
+import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.minesweeper.model.GameBoard;
 import no.uib.inf101.minesweeper.model.GameObserver;
 import no.uib.inf101.minesweeper.model.GameState;
@@ -28,4 +29,12 @@ public interface ViewableGameModel {
    */
   GameBoard getBoard();
 
+    /**
+   * Shows all bombs on the board.
+   * 
+   * @param position the position of the cell that was clicked
+   */
+  void showAllBombs(CellPosition position);
+
+  int getBombsRemaining();
 }

@@ -3,6 +3,7 @@ package no.uib.inf101.minesweeper.view;
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
@@ -31,6 +32,7 @@ public class GameView extends JPanel implements GameObserver {
   private ColorTheme colorTheme;
   private JButton[][] buttons;
 
+
   public GameView(ViewableGameModel model) {
     this.model = model;
     this.board = model.getBoard();
@@ -48,7 +50,6 @@ public class GameView extends JPanel implements GameObserver {
     this.setBackground(this.colorTheme.getBackgroundColor());
     this.setPreferredSize(new Dimension(600, 650));
     createButtons();
-    
   }
 
   private void createButtons() {
@@ -133,6 +134,7 @@ public class GameView extends JPanel implements GameObserver {
   protected void paintComponent(Graphics g) {
     super.paintComponent(g);
     Graphics2D g2 = (Graphics2D) g;
+    bombStatus(g2);
     if (this.model.getGameState() == GameState.GAME_WON) {
       gameEnd(g2, "You won");
     }
@@ -154,6 +156,14 @@ public class GameView extends JPanel implements GameObserver {
     g2.drawString(message, x, 50);
   }
 
+  private void bombStatus(Graphics2D g2) {
+    String bombCount = String.valueOf(model.getBombsRemaining());
+    Font font = new Font("TimesRoman", Font.BOLD, 30);
+    g2.setFont(font);
+    g2.setColor(Color.BLACK);
+    g2.drawString("Mines left: " + bombCount, 10, 50);
+
+  }
   @Override
   public void addMouseListener(MouseListener listener) {
     for (JButton[] buttonRow : this.buttons) {
