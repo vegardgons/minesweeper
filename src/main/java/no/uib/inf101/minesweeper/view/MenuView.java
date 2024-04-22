@@ -19,7 +19,7 @@ import no.uib.inf101.minesweeper.model.GameModel;
 
 public class MenuView implements ActionListener {
 
-  private final JButton easyButton;
+  private final JButton beginnerButton;
   private final JButton intermediateButton;
   private final JButton expertButton;
 
@@ -27,12 +27,12 @@ public class MenuView implements ActionListener {
 
   public MenuView() {
     frame = new JFrame();
-    frame.setTitle("Inf101 Minesweeper");
+    frame.setTitle("INF101 Minesweeper");
 
     JPanel buttons = new JPanel();
     buttons.setLayout(new BoxLayout(buttons, BoxLayout.Y_AXIS));
-    buttons.setBorder(new EmptyBorder(10, 10, 30, 10));
-    this.easyButton = addButton(buttons, "Easy");
+    buttons.setBorder(new EmptyBorder(0, 10, 20, 10));
+    this.beginnerButton = addButton(buttons, "Beginner");
     this.intermediateButton = addButton(buttons, "Intermediate");
     this.expertButton = addButton(buttons, "Expert");
 
@@ -45,22 +45,25 @@ public class MenuView implements ActionListener {
   @Override
   public void actionPerformed(ActionEvent e) {
     frame.dispose();
+    JFrame gameFrame = new JFrame("INF101 Minesweeper");
     GameBoard board = null;
-    if (e.getSource() == easyButton) {
-      System.out.println("Set gamemode to easy");
+    if (e.getSource() == beginnerButton) {
+      System.out.println("Set gamemode to beginner");
       board = new GameBoard(9, 9, 10);
+      gameFrame.setPreferredSize(new Dimension(500, 550));
     } else if (e.getSource() == intermediateButton) {
       System.out.println("Set gamemode to intermediate");
       board = new GameBoard(16, 16, 40);
-
+      gameFrame.setPreferredSize(new Dimension(700, 750));
     } else if (e.getSource() == expertButton) {
       System.out.println("Set gamemode to expert");
       board = new GameBoard(22, 22, 90);
+      gameFrame.setPreferredSize(new Dimension(800, 850));
     }
     GameModel model = new GameModel(board);
     GameView view = new GameView(model);
     new GameController(model, view);
-    JFrame gameFrame = new JFrame("INF101 Minesweeper");
+    //JFrame gameFrame = new JFrame("INF101 Minesweeper");
     gameFrame.setContentPane(view);
     gameFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     gameFrame.pack();

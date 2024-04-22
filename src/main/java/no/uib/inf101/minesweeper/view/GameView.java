@@ -8,7 +8,6 @@ import javax.swing.border.EmptyBorder;
 
 import java.awt.FontMetrics;
 import java.awt.Color;
-import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -47,7 +46,6 @@ public class GameView extends JPanel implements GameObserver {
     setBorder(new EmptyBorder(60, 10, 10, 10));
     this.colorTheme = new DefaultColorTheme();
     this.setBackground(this.colorTheme.getBackgroundColor());
-    this.setPreferredSize(new Dimension(600, 650));
     createButtons();
   }
 
@@ -160,9 +158,9 @@ public class GameView extends JPanel implements GameObserver {
     Font font = new Font("TimesRoman", Font.BOLD, 30);
     g2.setFont(font);
     g2.setColor(Color.BLACK);
-    g2.drawString("Mines left: " + bombCount, 10, 50);
-
+    g2.drawString(bombCount, 30, 50);
   }
+
   @Override
   public void addMouseListener(MouseListener listener) {
     for (JButton[] buttonRow : this.buttons) {
