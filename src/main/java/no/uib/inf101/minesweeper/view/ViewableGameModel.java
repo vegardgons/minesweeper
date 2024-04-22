@@ -37,4 +37,6 @@ public interface ViewableGameModel {
   void showAllBombs(CellPosition position);
 
   int getBombsRemaining();
+  
+  int getTimer();
 }

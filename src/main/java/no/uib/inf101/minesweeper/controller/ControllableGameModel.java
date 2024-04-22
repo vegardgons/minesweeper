@@ -31,6 +31,9 @@ public interface ControllableGameModel {
    */
   GameState getGameState();
 
+  void clockTick();
+
+  int getTimerDelay();
   
 
 }

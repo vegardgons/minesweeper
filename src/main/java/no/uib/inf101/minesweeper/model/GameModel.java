@@ -17,12 +17,14 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
   private int totalNonBombCells;
   private int nonBombCellsRevealed = 0;
   private int bombsRemaining;
+  private int timer;
 
   public GameModel(GameBoard board) {
     this.board = board;
     this.gameState = GameState.ACTIVE_GAME;
     this.totalNonBombCells = this.board.rows() * this.board.cols() - this.board.getTotalMines();
     this.bombsRemaining = this.board.getTotalMines();
+    this.timer = 0;
   }
 
   private void notifyObservers(CellPosition pos, CellState state, int adjacentBombs) {
@@ -144,6 +146,24 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
   @Override
   public int getBombsRemaining() {
     return this.bombsRemaining;
+  }
+
+  @Override
+  public void clockTick() {
+    if (this.gameState == GameState.ACTIVE_GAME) {
+      this.timer++;
+      //System.out.println(this.timer);
+    }
+  }
+
+  @Override
+  public int getTimerDelay() {
+    return 1000;
+  }
+
+  @Override
+  public int getTimer() {
+    return this.timer;
   }
 
 }

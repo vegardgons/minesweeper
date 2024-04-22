@@ -132,6 +132,7 @@ public class GameView extends JPanel implements GameObserver {
     super.paintComponent(g);
     Graphics2D g2 = (Graphics2D) g;
     bombStatus(g2);
+    timer(g2);
     if (this.model.getGameState() == GameState.GAME_WON) {
       gameEnd(g2, "You won");
     }
@@ -140,6 +141,8 @@ public class GameView extends JPanel implements GameObserver {
     }
   }
   
+
+
   private void gameEnd(Graphics2D g2, String message) {
     if (this.model.getGameState() == GameState.GAME_WON) {
       this.setBackground(this.colorTheme.getBackgroundWinColor());
@@ -154,11 +157,19 @@ public class GameView extends JPanel implements GameObserver {
   }
 
   private void bombStatus(Graphics2D g2) {
-    String bombCount = String.valueOf(model.getBombsRemaining());
+    String bombCount = String.valueOf(this.model.getBombsRemaining());
     Font font = new Font("TimesRoman", Font.BOLD, 30);
     g2.setFont(font);
     g2.setColor(Color.BLACK);
-    g2.drawString(bombCount, 30, 50);
+    g2.drawString(bombCount, getWidth() - 50, 50);
+  }
+
+  private void timer(Graphics2D g2) {
+    String timerCount = String.valueOf(this.model.getTimer());
+    Font font = new Font("TimesRoman", Font.BOLD, 30);
+    g2.setFont(font);
+    g2.setColor(Color.BLACK);
+    g2.drawString(timerCount, 30, 50);
   }
 
   @Override
