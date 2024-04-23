@@ -2,6 +2,9 @@ package no.uib.inf101.minesweeper.view;
 
 import java.awt.Color;
 
+/**
+ * Represents the default color theme for minesweeper.
+ */
 public class DefaultColorTheme implements ColorTheme {
 
   @Override

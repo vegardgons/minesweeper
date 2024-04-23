@@ -23,6 +23,9 @@ import no.uib.inf101.minesweeper.model.GameBoard;
 import no.uib.inf101.minesweeper.model.GameObserver;
 import no.uib.inf101.minesweeper.model.GameState;
 
+/**
+ * Represents the view of minesweeper.
+ */
 public class GameView extends JPanel implements GameObserver {
 
   private GameBoard board;
@@ -31,6 +34,11 @@ public class GameView extends JPanel implements GameObserver {
   private JButton[][] buttons;
 
 
+  /**
+   * Creates a new GameView.
+   * 
+   * @param model the model to create the view from
+   */
   public GameView(ViewableGameModel model) {
     this.model = model;
     this.board = model.getBoard();
@@ -157,7 +165,6 @@ public class GameView extends JPanel implements GameObserver {
   }
 
   private void bombStatus(Graphics2D g2) {
-    
     String bombCount = String.valueOf(this.model.getBombsRemaining());
     if (this.model.getGameState() == GameState.GAME_WON) {
       bombCount = "0";
@@ -186,6 +193,12 @@ public class GameView extends JPanel implements GameObserver {
     }
   }
 
+  /**
+   * Get the position of a button in the grid.
+   * 
+   * @param button the button to get the position of.
+   * @return the position of the button in the grid.
+   */
   public CellPosition getPosFromButton(JButton button) {
     for (int row = 0; row < this.buttons.length; row++) {
       for (int col = 0; col < this.buttons[row].length; col++) {

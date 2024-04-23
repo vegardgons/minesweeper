@@ -17,6 +17,9 @@ import no.uib.inf101.minesweeper.controller.GameController;
 import no.uib.inf101.minesweeper.model.GameBoard;
 import no.uib.inf101.minesweeper.model.GameModel;
 
+/**
+ * Represents the menu view.
+ */
 public class MenuView implements ActionListener {
 
   private final JButton beginnerButton;
@@ -25,6 +28,9 @@ public class MenuView implements ActionListener {
 
   private JFrame frame;
 
+  /**
+   * Creates a new MenuView.
+   */
   public MenuView() {
     frame = new JFrame();
     frame.setTitle("INF101 Minesweeper");
@@ -63,7 +69,6 @@ public class MenuView implements ActionListener {
     GameModel model = new GameModel(board);
     GameView view = new GameView(model);
     new GameController(model, view);
-    //JFrame gameFrame = new JFrame("INF101 Minesweeper");
     gameFrame.setContentPane(view);
     gameFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     gameFrame.pack();
@@ -78,7 +83,7 @@ public class MenuView implements ActionListener {
    * @param name    - The name to be displayed on the button.
    * @return
    */
-  JButton addButton(JPanel buttons, String name) {
+  private JButton addButton(JPanel buttons, String name) {
     JButton button = new JButton();
     button.setText(name);
     button.setFont(new Font("Arial", Font.PLAIN, 40));

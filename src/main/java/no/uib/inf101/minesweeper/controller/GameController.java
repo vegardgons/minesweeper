@@ -1,11 +1,9 @@
 package no.uib.inf101.minesweeper.controller;
 
 import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
-import javax.swing.Action;
 import javax.swing.JButton;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
@@ -14,19 +12,27 @@ import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.minesweeper.model.GameState;
 import no.uib.inf101.minesweeper.view.GameView;
 
+/**
+ * Represents the controller.
+ */
 public class GameController extends MouseAdapter {
 
   private ControllableGameModel controller;
   private GameView view;
   private Timer timer;
 
+  /**
+   * Creates a new GameController.
+   * 
+   * @param controller the controllable game model
+   * @param view       the view
+   */
   public GameController(ControllableGameModel controller, GameView view) {
     this.controller = controller;
     this.view = view;
     this.view.addMouseListener(this);
     this.timer = new Timer(controller.getTimerDelay(), this::clockTick);
     this.timer.start();
-
   }
 
   @Override
@@ -55,7 +61,5 @@ public class GameController extends MouseAdapter {
     } else {
       this.timer.stop();
     }
-
   }
-
 }

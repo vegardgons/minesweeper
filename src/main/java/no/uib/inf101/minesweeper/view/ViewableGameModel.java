@@ -36,7 +36,17 @@ public interface ViewableGameModel {
    */
   void showAllBombs(CellPosition position);
 
+  /**
+   * Gets the number of bombs remaining.
+   * 
+   * @return the number of bombs remaining
+   */
   int getBombsRemaining();
   
+  /**
+   * Gets the timer.
+   * 
+   * @return the timer
+   */
   int getTimer();
 }

@@ -9,6 +9,10 @@ import no.uib.inf101.grid.GridCell;
 import no.uib.inf101.minesweeper.controller.ControllableGameModel;
 import no.uib.inf101.minesweeper.view.ViewableGameModel;
 
+/**
+ * Represents the model of Minesweeper, implementing both the viewable and
+ * controllable interfaces.
+ */
 public class GameModel implements ViewableGameModel, ControllableGameModel {
 
   private GameBoard board;
@@ -19,6 +23,11 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
   private int bombsRemaining;
   private int timer;
 
+  /**
+   * Creates a new game model with the specified game board.
+   * 
+   * @param board the game board
+   */
   public GameModel(GameBoard board) {
     this.board = board;
     this.gameState = GameState.ACTIVE_GAME;
@@ -50,11 +59,11 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
     if (cell.isRevealed() || cell.isFlagged()) {
       return;
     }
+
     cell.reveal();
 
     if (cell.hasBomb()) {
       this.gameState = GameState.GAME_LOST;
-
       notifyObservers(pos, CellState.TRIGGERED, 0);
       showAllBombs(pos);
       System.out.println("You lost!");
@@ -63,7 +72,7 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
       int count = cell.getAdjacentBombs();
       notifyObservers(pos, CellState.REVEALED, count);
       if (count == 0) {
-        autoRevealNeighbors(pos);
+        autoRevealNeighbours(pos);
       }
       if (checkWin() && this.gameState == GameState.ACTIVE_GAME) {
         this.gameState = GameState.GAME_WON;
@@ -71,7 +80,6 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
         System.out.println("You won!");
         return;
       }
-
     }
   }
 
@@ -89,7 +97,7 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
     return this.nonBombCellsRevealed == this.totalNonBombCells;
   }
 
-  private void autoRevealNeighbors(CellPosition pos) {
+  private void autoRevealNeighbours(CellPosition pos) {
     for (CellPosition neighbor : this.board.getNeighbours(pos)) {
       if (neighbor != null && !this.board.get(neighbor).isRevealed() && !this.board.get(neighbor).isFlagged()) {
         openCell(neighbor);
@@ -101,8 +109,13 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
   public void showAllBombs(CellPosition triggeredPos) {
     for (GridCell<Cell> cell : this.board) {
       Cell bombCell = this.board.get(cell.pos());
-      if (bombCell.hasBomb()) {
-        CellState state = cell.pos().equals(triggeredPos) ? CellState.TRIGGERED : CellState.BOMB;
+      if (bombCell.hasBomb() && !bombCell.isFlagged()) {
+        CellState state;
+        if (cell.pos().equals(triggeredPos)) {
+          state = CellState.TRIGGERED; // The bomb that was clicked
+        } else {
+          state = CellState.BOMB; // Other bombs
+        }
         notifyObservers(cell.pos(), state, bombCell.getAdjacentBombs());
       }
     }
@@ -124,13 +137,8 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
       } else if (!cell.isFlagged()) {
         bombsRemaining++;
       }
-
       notifyObservers(pos, cell.isFlagged() ? CellState.FLAGGED : CellState.UNREVEALED, 0);
     }
-  }
-
-  public void newGame() {
-
   }
 
   @Override
@@ -152,7 +160,7 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
   public void clockTick() {
     if (this.gameState == GameState.ACTIVE_GAME) {
       this.timer++;
-      //System.out.println(this.timer);
+      // System.out.println(this.timer);
     }
   }
 

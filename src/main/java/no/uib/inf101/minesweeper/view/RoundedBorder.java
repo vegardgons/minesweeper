@@ -1,3 +1,5 @@
+// Hentet fra gridGames BlobWars-Othello-Connect4-TicTacToe.
+
 package no.uib.inf101.minesweeper.view;
 
 import java.awt.Component;

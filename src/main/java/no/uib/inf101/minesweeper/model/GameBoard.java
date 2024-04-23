@@ -19,8 +19,16 @@ public class GameBoard extends Grid<Cell> {
   private int totalMines;
   private boolean minesPlaced = false;
 
+  /**
+   * Creates a new game board with the specified number of rows, columns, and
+   * total mines.
+   * 
+   * @param rows       the number of rows
+   * @param cols       the number of columns
+   * @param totalMines the total number of mines
+   */
   public GameBoard(int rows, int cols, int totalMines) {
-    super(rows, cols, new Cell(false)); // Initialize with a default Cell that has no bomb
+    super(rows, cols, new Cell(false));
     this.totalMines = totalMines;
     initialize();
   }
@@ -33,7 +41,12 @@ public class GameBoard extends Grid<Cell> {
     }
   }
 
-  
+  /**
+   * Handles the first click on the game board. Places mines on the board and
+   * calculates the number of adjacent mines.
+   * 
+   * @param firstClickPos the position of the first click
+   */
   public void firstClick(CellPosition firstClickPos) {
     if (!minesPlaced) {
       placeMines(firstClickPos);
@@ -110,6 +123,13 @@ public class GameBoard extends Grid<Cell> {
     return result.toString().strip();
   }
 
+  // Hentet fra allNeighbors() i Location.java i gridGames.
+  /**
+   * Returns a collection of all the neighbours of a cell.
+   * 
+   * @param pos the position of the cell
+   * @return a collection of all the neighbours of the cell
+   */
   public Collection<CellPosition> getNeighbours(CellPosition pos) {
     List<CellPosition> neighbours = new ArrayList<>();
     for (GridDirection dir : GridDirection.EIGHT_DIRECTIONS) {
@@ -118,6 +138,7 @@ public class GameBoard extends Grid<Cell> {
     return neighbours;
   }
 
+  // Inspirert fra getNeighbor() i Location.java i gridGames.
   private CellPosition getNeighbour(GridDirection dir, CellPosition pos) {
     int newRow = pos.row() + dir.getDx();
     int newCol = pos.col() + dir.getDy();

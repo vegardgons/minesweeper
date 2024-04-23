@@ -1,8 +1,9 @@
+// Hentet fra gridGames BlobWars-Othello-Connect4-TicTacToe.
+
 package no.uib.inf101.grid;
 
 import java.util.Arrays;
 import java.util.List;
-
 
 /**
  * This class represents the 8 different directions

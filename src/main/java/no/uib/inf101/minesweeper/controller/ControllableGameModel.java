@@ -6,11 +6,6 @@ import no.uib.inf101.minesweeper.model.GameState;
 public interface ControllableGameModel {
 
   /**
-   * Starts a new game.
-   */
-  void newGame();
-
-  /*
    * Flags a cell at the given position.
    * 
    * @param pos the position of the cell to toggle flag on
@@ -31,8 +26,16 @@ public interface ControllableGameModel {
    */
   GameState getGameState();
 
+  /**
+   * Timer for the game.
+   */
   void clockTick();
 
+  /**
+   * Returns the delay for the timer.
+   * 
+   * @return the delay in milliseconds
+   */
   int getTimerDelay();
   
 

@@ -4,6 +4,9 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
+/**
+ * Represents a grid.
+ */
 public class Grid<E> implements IGrid<E> {
 
   private final int rows;
@@ -11,6 +14,14 @@ public class Grid<E> implements IGrid<E> {
   private final E defaultValue;
   private List<GridCell<E>> grid;
 
+  /**
+   * Creates a Grid with specified number of rows and cols, and a default
+   * value for grid cells.
+   * 
+   * @param rows         the number of rows
+   * @param cols         the number of cols
+   * @param defaultValue the default value for grid cells
+   */
   public Grid(int rows, int cols, E defaultValue) {
     this.rows = rows;
     this.cols = cols;
@@ -34,14 +45,12 @@ public class Grid<E> implements IGrid<E> {
       grid = new ArrayList<GridCell<E>>();
       for (int row = 0; row < rows; row++) {
         for (int col = 0; col < cols; col++) {
-          E cell = defaultValue;
-          grid.add(new GridCell<>(new CellPosition(row, col), cell));
+          grid.add(new GridCell<>(new CellPosition(row, col), defaultValue));
         }
       }
     }
     return grid.iterator();
   }
-
 
   @Override
   public void set(CellPosition pos, E value) {
@@ -71,7 +80,5 @@ public class Grid<E> implements IGrid<E> {
     }
     return false;
   }
-
-
 
 }
