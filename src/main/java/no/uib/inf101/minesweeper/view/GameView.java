@@ -157,11 +157,16 @@ public class GameView extends JPanel implements GameObserver {
   }
 
   private void bombStatus(Graphics2D g2) {
+    
     String bombCount = String.valueOf(this.model.getBombsRemaining());
+    if (this.model.getGameState() == GameState.GAME_WON) {
+      bombCount = "0";
+    }
     Font font = new Font("TimesRoman", Font.BOLD, 30);
     g2.setFont(font);
     g2.setColor(Color.BLACK);
     g2.drawString(bombCount, getWidth() - 50, 50);
+    
   }
 
   private void timer(Graphics2D g2) {
