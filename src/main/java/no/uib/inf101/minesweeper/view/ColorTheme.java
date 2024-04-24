@@ -6,6 +6,14 @@ import java.awt.Color;
 public interface ColorTheme {
 
   /**
+   * Get the color of the number.
+   * 
+   * @param number the number to get the color of
+   * @return the color of the number
+   */
+  Color getColorByNumber(int number);
+
+  /**
    * Get the background color of the game.
    * 
    * @return the background color

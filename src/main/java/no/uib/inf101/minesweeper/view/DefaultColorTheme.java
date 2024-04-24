@@ -8,6 +8,21 @@ import java.awt.Color;
 public class DefaultColorTheme implements ColorTheme {
 
   @Override
+  public Color getColorByNumber(int number) {
+    return switch (number) {
+      case 1 -> Color.BLUE;
+      case 2 -> Color.GREEN;
+      case 3 -> Color.RED;
+      case 4 -> new Color(0, 0, 139); // Dark blue
+      case 5 -> new Color(0, 0, 139); // Dark blue
+      case 6 -> Color.CYAN;
+      case 7 -> Color.BLACK;
+      case 8 -> Color.BLACK;
+      default -> throw new IllegalArgumentException("Invalid number: " + number);
+    };
+  }
+
+  @Override
   public Color getBackgroundColor() {
     return Color.RED;
   }
@@ -26,7 +41,7 @@ public class DefaultColorTheme implements ColorTheme {
   public Color getGridColor() {
     return Color.LIGHT_GRAY;
   }
-  
+
   @Override
   public Color getBackgroundWinColor() {
     return Color.GREEN;

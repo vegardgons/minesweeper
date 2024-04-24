@@ -74,28 +74,6 @@ public class GameView extends JPanel implements GameObserver {
     return new ImageIcon(resizedImage);
   }
 
-  private Color colorByNumber(int number) {
-    switch (number) {
-      case 1:
-        return Color.BLUE;
-      case 2:
-        return Color.GREEN;
-      case 3:
-        return Color.RED;
-      case 4:
-        return new Color(0x000080); // Navy
-      case 5:
-        return new Color(0x800080); // Purple
-      case 6:
-        return Color.DARK_GRAY;
-      case 7:
-        return Color.BLACK;
-      case 8:
-        return Color.BLACK;
-      default:
-        return Color.BLACK;
-    }
-  }
 
   private void setBombIcon(JButton button) {
     ImageIcon bombIcon = new ImageIcon(getClass().getResource("/bomb.png"));
@@ -119,7 +97,7 @@ public class GameView extends JPanel implements GameObserver {
       case REVEALED:
         if (adjacentBombs > 0) {
           button.setText(Integer.toString(adjacentBombs));
-          button.setForeground(colorByNumber(adjacentBombs));
+          button.setForeground(this.colorTheme.getColorByNumber(adjacentBombs));
           button.setBackground(this.colorTheme.getCellColor());
           button.setFont(new Font("TimesRoman", Font.PLAIN , 30));
         } else {
@@ -142,6 +120,7 @@ public class GameView extends JPanel implements GameObserver {
     bombStatus(g2);
     timer(g2);
     if (this.model.getGameState() == GameState.GAME_WON) {
+      this.setBackground(this.colorTheme.getBackgroundWinColor());
       gameEnd(g2, "You won");
     }
     if (this.model.getGameState() == GameState.GAME_LOST) {
@@ -152,9 +131,6 @@ public class GameView extends JPanel implements GameObserver {
 
 
   private void gameEnd(Graphics2D g2, String message) {
-    if (this.model.getGameState() == GameState.GAME_WON) {
-      this.setBackground(this.colorTheme.getBackgroundWinColor());
-    }
     Font font = new Font("TimesRoman", Font.BOLD, 40);
     g2.setFont(font);
     g2.setColor(Color.BLACK);

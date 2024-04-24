@@ -22,23 +22,12 @@ public enum GridDirection {
   CENTER(0, 0);
 
   /**
-   * The four cardinal directions: {@link #NORTH}, {@link #SOUTH}, {@link #EAST},
-   * {@link #WEST}.
-   */
-  public static final List<GridDirection> FOUR_DIRECTIONS = Arrays.asList(EAST, NORTH, WEST, SOUTH);
-  /**
    * The eight cardinal and intercardinal directions: {@link #NORTH},
    * {@link #SOUTH}, {@link #EAST}, {@link #WEST}, {@link #NORTHWEST},
    * {@link #NORTHEAST}, {@link #SOUTHWEST}, {@link #SOUTHEAST}.
    */
   public static final List<GridDirection> EIGHT_DIRECTIONS = Arrays.asList(EAST, NORTHEAST, NORTH, NORTHWEST, WEST,
       SOUTHWEST, SOUTH, SOUTHEAST);
-  /**
-   * The eight cardinal and intercardinal directions ({@link #EIGHT_DIRECTIONS}),
-   * plus {@link #CENTER}.
-   */
-  public static final List<GridDirection> NINE_DIRECTIONS = Arrays.asList(EAST, NORTHEAST, NORTH, NORTHWEST, WEST,
-      SOUTHWEST, SOUTH, SOUTHEAST, CENTER);
 
   private final int dx;
   private final int dy;
