@@ -36,6 +36,7 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
     this.timer = 0;
   }
 
+  // Notifies all observers about a change in the state of a cell
   private void notifyObservers(CellPosition pos, CellState state, int adjacentBombs) {
     for (GameObserver observer : this.observers) {
       observer.updateCell(pos, state, adjacentBombs);
@@ -83,11 +84,13 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
     }
   }
 
+  // Flags all bombs that have not been flagged
   private void flagAllBombs() {
     for (GridCell<Cell> cell : this.board) {
       Cell bombCell = this.board.get(cell.pos());
       if (bombCell.hasBomb() && !bombCell.isFlagged()) {
         bombCell.setFlagged(true);
+        // Notify observers about the change in state
         notifyObservers(cell.pos(), CellState.FLAGGED, 0);
       }
     }
@@ -110,12 +113,13 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
     for (GridCell<Cell> cell : this.board) {
       Cell bombCell = this.board.get(cell.pos());
       CellState state;
+      
       if (bombCell.hasBomb()) {
+      
         if (cell.pos().equals(triggeredPos)) {
           state = CellState.TRIGGERED; // The bomb that was clicked
         } else if (bombCell.isFlagged()) {
           state = CellState.FLAGGED; // Correctly flagged bombs
-        
 
         } else {
           state = CellState.BOMB; // Other bombs
@@ -125,27 +129,42 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
       } else {
         continue; // Skip non-bomb cells
       }
+      // Notify observers about the change in state
       notifyObservers(cell.pos(), state, bombCell.getAdjacentBombs());
     }
   }
 
   @Override
   public void toggleFlag(CellPosition pos) {
-    if (this.gameState == GameState.GAME_LOST) {
+    if (this.gameState != GameState.ACTIVE_GAME) {
       return;
     }
+
     Cell cell = this.board.get(pos);
+    
     if (!cell.isRevealed()) {
+      // Only allow flagging if there are flags left
       if (this.bombsRemaining == 0 && !cell.isFlagged()) {
         return;
       }
+      // Toggle the flag
       cell.setFlagged(!cell.isFlagged());
+      // Update the number of bombs remaining
       if (cell.isFlagged() && this.bombsRemaining > 0) {
         bombsRemaining--;
       } else if (!cell.isFlagged()) {
         bombsRemaining++;
       }
-      notifyObservers(pos, cell.isFlagged() ? CellState.FLAGGED : CellState.UNREVEALED, 0);
+      
+      CellState newState;
+      if (cell.isFlagged()) {
+        newState = CellState.FLAGGED;
+      } else {
+        newState = CellState.UNREVEALED;
+      }
+
+      // Notify observers about the change in state, 
+      notifyObservers(pos, newState, 0);
     }
   }
 
