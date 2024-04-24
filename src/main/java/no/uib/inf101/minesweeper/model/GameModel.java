@@ -63,16 +63,20 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
 
     cell.reveal();
 
+    
     if (cell.hasBomb()) {
       this.gameState = GameState.GAME_LOST;
       notifyObservers(pos, CellState.TRIGGERED, 0);
       showAllBombs(pos);
       System.out.println("You lost!");
     } else {
+      
       nonBombCellsRevealed++;
-      int count = cell.getAdjacentBombs();
-      notifyObservers(pos, CellState.REVEALED, count);
-      if (count == 0) {
+      int adjecentBombs = cell.getAdjacentBombs();
+      
+      notifyObservers(pos, CellState.REVEALED, adjecentBombs);
+      // If the cell has no adjacent bombs, reveal all neighbours
+      if (adjecentBombs == 0) {
         autoRevealNeighbours(pos);
       }
       if (checkWin() && this.gameState == GameState.ACTIVE_GAME) {

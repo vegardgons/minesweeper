@@ -155,8 +155,8 @@ public class GameView extends JPanel implements GameObserver {
     Font font = new Font("TimesRoman", Font.BOLD, 25);
     g2.setFont(font);
     g2.setColor(Color.BLACK);
-    int x = getWidth() - 50;
-    g2.drawString(bombCount, x, 50);
+    int x = getWidth() - 125;
+    g2.drawString("Mines: " + bombCount, x, 50);
   }
 
   private void playAgainText(Graphics2D g2) {
