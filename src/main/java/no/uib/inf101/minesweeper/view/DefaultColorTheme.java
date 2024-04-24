@@ -28,7 +28,7 @@ public class DefaultColorTheme implements ColorTheme {
   }
 
   @Override
-  public Color getCellColor() {
+  public Color getRevealedCellColor() {
     return Color.GRAY;
   }
 

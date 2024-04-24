@@ -3,9 +3,6 @@ package no.uib.inf101.minesweeper.model;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.swing.JFrame;
-import javax.swing.SwingUtilities;
-
 import no.uib.inf101.grid.Cell;
 import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.grid.GridCell;
@@ -112,15 +109,23 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
   public void showAllBombs(CellPosition triggeredPos) {
     for (GridCell<Cell> cell : this.board) {
       Cell bombCell = this.board.get(cell.pos());
-      if (bombCell.hasBomb() && !bombCell.isFlagged()) {
-        CellState state;
+      CellState state;
+      if (bombCell.hasBomb()) {
         if (cell.pos().equals(triggeredPos)) {
           state = CellState.TRIGGERED; // The bomb that was clicked
+        } else if (bombCell.isFlagged()) {
+          state = CellState.FLAGGED; // Correctly flagged bombs
+        
+
         } else {
           state = CellState.BOMB; // Other bombs
         }
-        notifyObservers(cell.pos(), state, bombCell.getAdjacentBombs());
+      } else if (bombCell.isFlagged() && !bombCell.hasBomb()) {
+        state = CellState.INCORRECT_FLAG;
+      } else {
+        continue; // Skip non-bomb cells
       }
+      notifyObservers(cell.pos(), state, bombCell.getAdjacentBombs());
     }
   }
 

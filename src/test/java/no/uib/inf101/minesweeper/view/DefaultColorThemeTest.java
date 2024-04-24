@@ -13,7 +13,7 @@ public class DefaultColorThemeTest {
   public void sanityDefaultColorThemeTest() {
     ColorTheme color = new DefaultColorTheme();
     assertEquals(Color.RED, color.getBackgroundColor());
-    assertEquals(Color.GRAY, color.getCellColor());
+    assertEquals(Color.GRAY, color.getRevealedCellColor());
     assertEquals(Color.RED, color.getBombColor());
     assertEquals(Color.LIGHT_GRAY, color.getGridColor());
     assertEquals(Color.GREEN, color.getBackgroundWinColor());

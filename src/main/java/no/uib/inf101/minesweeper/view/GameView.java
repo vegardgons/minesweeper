@@ -80,6 +80,11 @@ public class GameView extends JPanel implements GameObserver {
     button.setIcon(resizeIcon(bombIcon, button.getWidth() - 10, button.getHeight() - 10));
   }
 
+  private void setWrongFlagIcon(JButton button) {
+    ImageIcon bombIcon = new ImageIcon(getClass().getResource("/no_bomb.png"));
+    button.setIcon(resizeIcon(bombIcon, button.getWidth() - 10, button.getHeight() - 10));
+  }
+
   @Override
   public void updateCell(CellPosition position, CellState state, int adjacentBombs) {
     JButton button = this.buttons[position.row()][position.col()];
@@ -87,21 +92,23 @@ public class GameView extends JPanel implements GameObserver {
       case TRIGGERED:
         button.setBackground(this.colorTheme.getBombColor());
         setBombIcon(button);
-
         break;
       case BOMB:
-        button.setBackground(this.colorTheme.getCellColor());
+        button.setBackground(this.colorTheme.getRevealedCellColor());
         setBombIcon(button);
-
+        break;
+      case INCORRECT_FLAG:
+        button.setBackground(this.colorTheme.getRevealedCellColor());
+        setWrongFlagIcon(button);
         break;
       case REVEALED:
         if (adjacentBombs > 0) {
           button.setText(Integer.toString(adjacentBombs));
           button.setForeground(this.colorTheme.getColorByNumber(adjacentBombs));
-          button.setBackground(this.colorTheme.getCellColor());
+          button.setBackground(this.colorTheme.getRevealedCellColor());
           button.setFont(new Font("TimesRoman", Font.PLAIN, 30));
         } else {
-          button.setBackground(this.colorTheme.getCellColor());
+          button.setBackground(this.colorTheme.getRevealedCellColor());
         }
         break;
       case FLAGGED:

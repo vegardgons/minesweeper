@@ -56,15 +56,15 @@ public class MenuView implements ActionListener {
     if (e.getSource() == beginnerButton) {
       System.out.println("Set gamemode to beginner");
       board = new GameBoard(9, 9, 10);
-      gameFrame.setPreferredSize(new Dimension(500, 550));
+      gameFrame.setPreferredSize(new Dimension(500, 600));
     } else if (e.getSource() == intermediateButton) {
       System.out.println("Set gamemode to intermediate");
       board = new GameBoard(16, 16, 40);
-      gameFrame.setPreferredSize(new Dimension(700, 750));
+      gameFrame.setPreferredSize(new Dimension(600, 700));
     } else if (e.getSource() == expertButton) {
       System.out.println("Set gamemode to expert");
       board = new GameBoard(22, 22, 90);
-      gameFrame.setPreferredSize(new Dimension(800, 850));
+      gameFrame.setPreferredSize(new Dimension(750, 850));
     }
     GameModel model = new GameModel(board);
     GameView view = new GameView(model);

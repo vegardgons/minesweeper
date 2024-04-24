@@ -8,5 +8,6 @@ public enum CellState {
   FLAGGED,
   UNREVEALED,
   TRIGGERED,
-  BOMB
+  BOMB,
+  INCORRECT_FLAG
 }

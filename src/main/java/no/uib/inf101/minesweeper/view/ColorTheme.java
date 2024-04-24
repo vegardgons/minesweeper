@@ -25,7 +25,7 @@ public interface ColorTheme {
    * 
    * @return the cell color
    */
-  Color getCellColor();
+  Color getRevealedCellColor();
 
   /**
    * Get the color of a bomb.
