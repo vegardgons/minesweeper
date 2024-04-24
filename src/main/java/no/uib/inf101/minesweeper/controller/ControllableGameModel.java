@@ -37,6 +37,5 @@ public interface ControllableGameModel {
    * @return the delay in milliseconds
    */
   int getTimerDelay();
-  
 
 }

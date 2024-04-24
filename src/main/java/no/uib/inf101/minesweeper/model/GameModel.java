@@ -3,6 +3,9 @@ package no.uib.inf101.minesweeper.model;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.swing.JFrame;
+import javax.swing.SwingUtilities;
+
 import no.uib.inf101.grid.Cell;
 import no.uib.inf101.grid.CellPosition;
 import no.uib.inf101.grid.GridCell;
@@ -160,7 +163,6 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
   public void clockTick() {
     if (this.gameState == GameState.ACTIVE_GAME) {
       this.timer++;
-      // System.out.println(this.timer);
     }
   }
 

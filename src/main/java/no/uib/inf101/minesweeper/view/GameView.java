@@ -33,7 +33,6 @@ public class GameView extends JPanel implements GameObserver {
   private ColorTheme colorTheme;
   private JButton[][] buttons;
 
-
   /**
    * Creates a new GameView.
    * 
@@ -51,9 +50,11 @@ public class GameView extends JPanel implements GameObserver {
     int cols = this.board.cols();
     this.buttons = new JButton[rows][cols];
     setLayout(new GridLayout(rows, cols));
-    setBorder(new EmptyBorder(60, 10, 10, 10));
+    setBorder(new EmptyBorder(60, 10, 60, 10));
     this.colorTheme = new DefaultColorTheme();
     this.setBackground(this.colorTheme.getBackgroundColor());
+    setFocusable(true);
+    requestFocusInWindow();
     createButtons();
   }
 
@@ -73,7 +74,6 @@ public class GameView extends JPanel implements GameObserver {
     Image resizedImage = img.getScaledInstance(width, height, Image.SCALE_SMOOTH);
     return new ImageIcon(resizedImage);
   }
-
 
   private void setBombIcon(JButton button) {
     ImageIcon bombIcon = new ImageIcon(getClass().getResource("/bomb.png"));
@@ -99,7 +99,7 @@ public class GameView extends JPanel implements GameObserver {
           button.setText(Integer.toString(adjacentBombs));
           button.setForeground(this.colorTheme.getColorByNumber(adjacentBombs));
           button.setBackground(this.colorTheme.getCellColor());
-          button.setFont(new Font("TimesRoman", Font.PLAIN , 30));
+          button.setFont(new Font("TimesRoman", Font.PLAIN, 30));
         } else {
           button.setBackground(this.colorTheme.getCellColor());
         }
@@ -125,10 +125,9 @@ public class GameView extends JPanel implements GameObserver {
     }
     if (this.model.getGameState() == GameState.GAME_LOST) {
       gameEnd(g2, "You lost");
+
     }
   }
-  
-
 
   private void gameEnd(Graphics2D g2, String message) {
     Font font = new Font("TimesRoman", Font.BOLD, 40);
@@ -138,6 +137,7 @@ public class GameView extends JPanel implements GameObserver {
     int textWidth = fm.stringWidth(message);
     int x = (getWidth() - textWidth) / 2;
     g2.drawString(message, x, 50);
+    playAgainText(g2);
   }
 
   private void bombStatus(Graphics2D g2) {
@@ -145,19 +145,31 @@ public class GameView extends JPanel implements GameObserver {
     if (this.model.getGameState() == GameState.GAME_WON) {
       bombCount = "0";
     }
-    Font font = new Font("TimesRoman", Font.BOLD, 30);
+    Font font = new Font("TimesRoman", Font.BOLD, 25);
     g2.setFont(font);
     g2.setColor(Color.BLACK);
-    g2.drawString(bombCount, getWidth() - 50, 50);
-    
+    int x = getWidth() - 50;
+    g2.drawString(bombCount, x, 50);
+  }
+
+  private void playAgainText(Graphics2D g2) {
+    String playAgain = "Press R to play again";
+    Font font = new Font("TimesRoman", Font.BOLD, 40);
+    g2.setFont(font);
+    g2.setColor(Color.BLACK);
+    FontMetrics fm = g2.getFontMetrics();
+    int textWidth = fm.stringWidth(playAgain);
+    int x = (getWidth() - textWidth) / 2;
+    int y = getHeight() - 20;
+    g2.drawString(playAgain, x, y);
   }
 
   private void timer(Graphics2D g2) {
     String timerCount = String.valueOf(this.model.getTimer());
-    Font font = new Font("TimesRoman", Font.BOLD, 30);
+    Font font = new Font("TimesRoman", Font.BOLD, 25);
     g2.setFont(font);
     g2.setColor(Color.BLACK);
-    g2.drawString(timerCount, 30, 50);
+    g2.drawString("Time: " + timerCount, 15, 50);
   }
 
   @Override
