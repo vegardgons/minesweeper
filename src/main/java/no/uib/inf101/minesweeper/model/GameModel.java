@@ -63,17 +63,16 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
 
     cell.reveal();
 
-    
     if (cell.hasBomb()) {
       this.gameState = GameState.GAME_LOST;
       notifyObservers(pos, CellState.TRIGGERED, 0);
       showAllBombs(pos);
       System.out.println("You lost!");
     } else {
-      
+
       nonBombCellsRevealed++;
       int adjecentBombs = cell.getAdjacentBombs();
-      
+
       notifyObservers(pos, CellState.REVEALED, adjecentBombs);
       // If the cell has no adjacent bombs, reveal all neighbours
       if (adjecentBombs == 0) {
@@ -101,9 +100,15 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
   }
 
   private boolean checkWin() {
+    // If there are no mines, winning could be just revealing all cells or some
+    // other condition.
+    if (this.board.getTotalMines() == 0) {
+      return this.nonBombCellsRevealed == this.board.rows() * this.board.cols();
+    }
     return this.nonBombCellsRevealed == this.totalNonBombCells;
   }
 
+  // Reveals all neighbours of a cell that has no adjacent bombs
   private void autoRevealNeighbours(CellPosition pos) {
     for (CellPosition neighbor : this.board.getNeighbours(pos)) {
       if (neighbor != null && !this.board.get(neighbor).isRevealed() && !this.board.get(neighbor).isFlagged()) {
@@ -112,14 +117,13 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
     }
   }
 
-  @Override
-  public void showAllBombs(CellPosition triggeredPos) {
+  private void showAllBombs(CellPosition triggeredPos) {
     for (GridCell<Cell> cell : this.board) {
       Cell bombCell = this.board.get(cell.pos());
       CellState state;
-      
+
       if (bombCell.hasBomb()) {
-      
+
         if (cell.pos().equals(triggeredPos)) {
           state = CellState.TRIGGERED; // The bomb that was clicked
         } else if (bombCell.isFlagged()) {
@@ -145,21 +149,17 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
     }
 
     Cell cell = this.board.get(pos);
-    
+
     if (!cell.isRevealed()) {
-      // Only allow flagging if there are flags left
-      if (this.bombsRemaining == 0 && !cell.isFlagged()) {
-        return;
-      }
       // Toggle the flag
       cell.setFlagged(!cell.isFlagged());
-      // Update the number of bombs remaining
-      if (cell.isFlagged() && this.bombsRemaining > 0) {
+      // Update the number of bombs remaining, can go negative
+      if (cell.isFlagged()) {
         bombsRemaining--;
-      } else if (!cell.isFlagged()) {
+      } else {
         bombsRemaining++;
       }
-      
+
       CellState newState;
       if (cell.isFlagged()) {
         newState = CellState.FLAGGED;
@@ -167,7 +167,7 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
         newState = CellState.UNREVEALED;
       }
 
-      // Notify observers about the change in state, 
+      // Notify observers about the change in state,
       notifyObservers(pos, newState, 0);
     }
   }

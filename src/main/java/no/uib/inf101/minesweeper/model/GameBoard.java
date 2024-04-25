@@ -81,6 +81,15 @@ public class GameBoard extends Grid<Cell> {
     return this.totalMines;
   }
 
+  // /**
+  //  * Increments the total number of mines on the board.
+  //  * 
+  //  * Used for testing purposes.
+  //  */
+  // protected void incrementTotalMines() {
+  //   this.totalMines++;
+  // }
+
   private void calculateAdjacentMines() {
     for (int row = 0; row < this.rows(); row++) {
       for (int col = 0; col < this.cols(); col++) {
@@ -131,9 +140,16 @@ public class GameBoard extends Grid<Cell> {
    * @return a collection of all the neighbours of the cell
    */
   public Collection<CellPosition> getNeighbours(CellPosition pos) {
+
     List<CellPosition> neighbours = new ArrayList<>();
+    if (!positionIsOnGrid(pos)) {
+      return neighbours;
+    }
     for (GridDirection dir : GridDirection.EIGHT_DIRECTIONS) {
-      neighbours.add(this.getNeighbour(dir, pos));
+      if (this.getNeighbour(dir, pos) != null) {
+        neighbours.add(this.getNeighbour(dir, pos));
+      }
+
     }
     return neighbours;
   }

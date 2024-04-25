@@ -75,10 +75,8 @@ public class Grid<E> implements IGrid<E> {
 
   @Override
   public boolean positionIsOnGrid(CellPosition pos) {
-    if (pos.row() >= 0 && pos.row() < rows && pos.col() >= 0 && pos.col() < cols) {
-      return true;
-    }
-    return false;
-  }
+    return pos.row() >= 0 && pos.row() < rows && pos.col() >= 0 && pos.col() < cols;
 
+    
+  }
 }

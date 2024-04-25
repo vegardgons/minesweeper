@@ -29,12 +29,6 @@ public interface ViewableGameModel {
    */
   GameBoard getBoard();
 
-    /**
-   * Shows all bombs on the board.
-   * 
-   * @param position the position of the cell that was clicked
-   */
-  void showAllBombs(CellPosition position);
 
   /**
    * Gets the number of bombs remaining.
