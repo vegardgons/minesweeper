@@ -19,4 +19,4 @@ Minesweeper er et klassisk puslespill som tester både taktikk og tilfeldighet. 
 3. **Flagg miner:** Høyreklikk på celler for å markere dem som miner.
 4. **Vinn spillet:** For å vinne må du åpne alle celler som ikke inneholder miner.
 
-![Video Link](https://play-lh.googleusercontent.com/ZQqNzIobFUXFO-IzPJaH5cv2QE9o7YpvooVWyTmaomxlBXfVwKjHWhYLALWLrohMrg)](https://youtube.com/shorts/IsUL_D6dPaY)
+![Video Link](https://www.youtube.com/shorts/IsUL_D6dPaY)(https://youtube.com/shorts/IsUL_D6dPaY)
