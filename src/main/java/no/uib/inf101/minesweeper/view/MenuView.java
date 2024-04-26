@@ -33,7 +33,7 @@ public class MenuView implements ActionListener {
    */
   public MenuView() {
     frame = new JFrame();
-    frame.setTitle("INF101 Minesweeper");
+    frame.setTitle("Menu");
 
     JPanel buttons = new JPanel();
     buttons.setLayout(new BoxLayout(buttons, BoxLayout.Y_AXIS));
@@ -51,7 +51,7 @@ public class MenuView implements ActionListener {
   @Override
   public void actionPerformed(ActionEvent e) {
     frame.dispose();
-    JFrame gameFrame = new JFrame("INF101 Minesweeper");
+    JFrame gameFrame = new JFrame("Minesweeper");
     GameBoard board = null;
     if (e.getSource() == beginnerButton) {
       System.out.println("Set gamemode to beginner");
