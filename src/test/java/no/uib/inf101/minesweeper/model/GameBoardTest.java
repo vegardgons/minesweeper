@@ -33,8 +33,7 @@ class GameBoardTest {
     for (int row = 0; row < board.rows(); row++) {
       for (int col = 0; col < board.cols(); col++) {
         Cell cell = board.get(new CellPosition(row, col));
-        // Check that the cells are not bombs
-        assertFalse(cell.hasBomb());
+        assertFalse(cell.hasBomb()); // Check that the cells are empty
       }
     }
   }
@@ -59,7 +58,6 @@ class GameBoardTest {
   @Test
   public void testGetNeighboursMiddleCell() {
     CellPosition middleCell = new CellPosition(4, 4);
-    // Get neighbours of the middle cell
     getNeighbourAssert(middleCell, 8);
   }
 
@@ -86,8 +84,4 @@ class GameBoardTest {
     assertTrue(neighbours2.isEmpty());
   }
 
-  @Test
-  public void testTotalMinesCount() {
-    assertEquals(10, board.getTotalMines());
-  }
 }

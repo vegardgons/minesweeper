@@ -81,15 +81,6 @@ public class GameBoard extends Grid<Cell> {
     return this.totalMines;
   }
 
-  // /**
-  //  * Increments the total number of mines on the board.
-  //  * 
-  //  * Used for testing purposes.
-  //  */
-  // protected void incrementTotalMines() {
-  //   this.totalMines++;
-  // }
-
   private void calculateAdjacentMines() {
     for (int row = 0; row < this.rows(); row++) {
       for (int col = 0; col < this.cols(); col++) {

@@ -52,7 +52,7 @@ public class GameController extends MouseAdapter implements java.awt.event.KeyLi
     CellPosition pos = this.view.getPosFromButton(button);
 
     if (SwingUtilities.isLeftMouseButton(e)) {
-      this.controller.openCell(pos);
+      this.controller.revealCell(pos);
     } else if (SwingUtilities.isRightMouseButton(e)) {
       this.controller.toggleFlag(pos);
     }

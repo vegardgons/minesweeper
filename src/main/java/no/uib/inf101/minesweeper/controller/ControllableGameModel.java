@@ -13,11 +13,11 @@ public interface ControllableGameModel {
   void toggleFlag(CellPosition pos);
 
   /**
-   * Opens a cell at the given position.
+   * Reveals a cell at the given position.
    * 
    * @param pos the position of the cell to reveal
    */
-  void openCell(CellPosition pos);
+  void revealCell(CellPosition pos);
 
   /**
    * Gets the game state.

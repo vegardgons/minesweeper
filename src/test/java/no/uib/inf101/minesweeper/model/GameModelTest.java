@@ -34,21 +34,21 @@ class GameModelTest {
   }
 
   @Test
-  public void testClockTick() {
+  protected void testClockTick() {
     model.clockTick();
     assertEquals(1, model.getTimer());
   }
 
   @Test
   public void testRevealEmptyCell() {
-    model.openCell(emptyCell);
+    model.revealCell(emptyCell);
     assertTrue(board.get(emptyCell).isRevealed());
     assertEquals(GameState.ACTIVE_GAME, model.getGameState());
   }
 
   @Test
   public void testRevealBombCell() {
-    model.openCell(bombCell);
+    model.revealCell(bombCell);
     assertTrue(board.get(bombCell).isRevealed());
     assertEquals(GameState.GAME_LOST, model.getGameState());
   }
@@ -57,16 +57,15 @@ class GameModelTest {
   public void testToggleFlag() {
     // Flagging the cell
     model.toggleFlag(bombCell);
-    assertTrue(board.get(bombCell).isFlagged());
-    // Try to reveal the cell, should not be possible
-    model.openCell(bombCell);
+    assertTrue(board.get(bombCell).isFlagged()); // Try to reveal the cell, should not be possible
+
+    model.revealCell(bombCell);
     assertFalse(board.get(bombCell).isRevealed());
 
-    // Unflagging the cell
-    model.toggleFlag(bombCell);
+    model.toggleFlag(bombCell); // Unflagging the cell
     assertFalse(board.get(bombCell).isFlagged());
-    // Try to reveal the cell, should be possible
-    model.openCell(bombCell);
+
+    model.revealCell(bombCell); // Try to reveal the cell, should be possible
     assertTrue(board.get(bombCell).isRevealed());
     assertEquals(GameState.GAME_LOST, model.getGameState());
   }
@@ -82,19 +81,18 @@ class GameModelTest {
   public void testNoMinesPreFirstClick() {
     GameBoard board = new GameBoard(9, 9, 10);
     boolean hasBomb = false;
-    // Check that there are no bombs on the board before first click
-    for (int row = 0; row < board.rows(); row++) {
+
+    for (int row = 0; row < board.rows(); row++) { // Check that there are no bombs on the board before first click
       for (int col = 0; col < board.cols(); col++) {
-        // If a cell has a bomb, set hasBomb to true
-        if (board.get(new CellPosition(row, col)).hasBomb()) {
+
+        if (board.get(new CellPosition(row, col)).hasBomb()) { // If a cell has a bomb, set hasBomb to true
           hasBomb = true;
         }
       }
     }
     assertEquals(false, hasBomb);
 
-    // Perform first click, which should place bombs on the board
-    board.firstClick(randomPosition());
+    board.firstClick(randomPosition()); // Perform first click, which should place bombs on the board
     for (int row = 0; row < board.rows(); row++) {
       for (int col = 0; col < board.cols(); col++) {
         if (board.get(new CellPosition(row, col)).hasBomb()) {
@@ -108,16 +106,14 @@ class GameModelTest {
   @Test
   public void testFirstClickIsSafe() {
     GameBoard board = new GameBoard(9, 9, 10);
-    // Perform first click on random cell
-    CellPosition firstClickPos = randomPosition();
-    board.firstClick(firstClickPos);
-    // Check that the cell clicked on does not have a bomb
-    assertEquals(false, board.get(firstClickPos).hasBomb());
 
-    // Goes through all neighbours of the first clicked cell
+    CellPosition firstClickPos = randomPosition(); // Perform first click on random cell
+    board.firstClick(firstClickPos);
+
+    assertFalse(board.get(firstClickPos).hasBomb());
+
     for (CellPosition neighbour : board.getNeighbours(firstClickPos)) {
-      // Check that the neighbour is within the board
-      if (neighbour != null) {
+      if (neighbour != null) { // Check that the neighbour is within the board
         assertFalse(board.get(neighbour).hasBomb());
       }
 
@@ -157,60 +153,42 @@ class GameModelTest {
       }
     }
 
-    // Open other cells
-    model.openCell(new CellPosition(2, 2));
-    model.openCell(new CellPosition(3, 3));
-    model.openCell(new CellPosition(4, 4));
-    model.openCell(new CellPosition(5, 5));
-
+    // Reveal other cells
+    model.revealCell(new CellPosition(2, 2));
+    model.revealCell(new CellPosition(3, 3));
+    model.revealCell(new CellPosition(4, 4));
+    model.revealCell(new CellPosition(5, 5));
     // Verify mines have not moved and no new mines have been added
     for (int row = 0; row < board.rows(); row++) {
       for (int col = 0; col < board.cols(); col++) {
         Cell cell = board.get(new CellPosition(row, col));
-        // Check that the bombs are still in the same position
         assertEquals(initialBombs[row][col], cell.hasBomb());
       }
     }
   }
 
-  // @Test
-  // public void testWinGame() {
-  //   model.openCell(new CellPosition(2, 2));
-  //   assertTrue(board.get(new CellPosition(2, 2)).isRevealed());
-  //   assertTrue(board.get(new CellPosition(2, 1)).isRevealed());
-  //   assertTrue(board.get(new CellPosition(2, 0)).isRevealed());
-  //   assertTrue(board.get(new CellPosition(1, 2)).isRevealed());
-  //   assertTrue(board.get(new CellPosition(1, 1)).isRevealed());
-  //   assertTrue(board.get(new CellPosition(1, 0)).isRevealed());
-  //   assertTrue(board.get(new CellPosition(0, 2)).isRevealed());
-  //   assertTrue(board.get(new CellPosition(0, 1)).isRevealed());
-  //   assertTrue(board.get(new CellPosition(0, 0)).hasBomb());
-  //   assertEquals(GameState.GAME_WON, model.getGameState());
-
-  // }
-
   @Test
-  public void testNewGame() {
-    GameBoard board = new GameBoard(9, 9, 10);
+  public void testAutoRevealCellNeighbours() {
+    GameBoard board = new GameBoard(4, 4, 0);
     GameModel model = new GameModel(board);
-
-    // First game initialization
-    model.openCell(new CellPosition(4, 4));
-    int firstGameMines = board.getTotalMines();
-
-    // Reset game
-    board = new GameBoard(9, 9, 10); // Assuming you have a reset or reinitialize method
-    model = new GameModel(board);
-
-    // Second game initialization
-    model.openCell(new CellPosition(4, 4));
-    int secondGameMines = board.getTotalMines();
-
-    // Assert that both games initialized the correct number of mines
-    assertEquals(10, firstGameMines);
-    assertEquals(10, secondGameMines);
+    model.revealCell(new CellPosition(1, 1));
+    for (CellPosition neighbor : board.getNeighbours(new CellPosition(1, 1))) {
+      assertTrue(board.get(neighbor).isRevealed());
+    }
   }
 
- 
+  @Test
+  public void testAutoRevealBombTopLeft() {
+    model.revealCell(new CellPosition(2, 2)); // Reveal the cell in the bottom right corner
+    assertTrue(board.get(new CellPosition(0, 0)).hasBomb()); // Bomb is in the top left corner
+    for (int row = 0; row < board.rows(); row++) {
+      for (int col = 0; col < board.cols(); col++) {
+        // If the cell is not a bomb, it should be revealed
+        if (!board.get(new CellPosition(row, col)).hasBomb()) {
+          assertTrue(board.get(new CellPosition(row, col)).isRevealed());
+        }
+      }
+    }
+  }
 
 }

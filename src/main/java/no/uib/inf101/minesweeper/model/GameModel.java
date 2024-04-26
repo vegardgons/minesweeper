@@ -49,12 +49,12 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
   }
 
   @Override
-  public void openCell(CellPosition pos) {
+  public void revealCell(CellPosition pos) {
     if (this.gameState != GameState.ACTIVE_GAME) {
       return;
     }
 
-    this.board.firstClick(pos);
+    this.board.firstClick(pos); // If this is the first click, initialize the board
 
     Cell cell = this.board.get(pos);
     if (cell.isRevealed() || cell.isFlagged()) {
@@ -70,12 +70,12 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
       System.out.println("You lost!");
     } else {
 
-      nonBombCellsRevealed++;
+      nonBombCellsRevealed++; // Increment the number of non-bomb cells revealed
       int adjecentBombs = cell.getAdjacentBombs();
 
-      notifyObservers(pos, CellState.REVEALED, adjecentBombs);
-      // If the cell has no adjacent bombs, reveal all neighbours
-      if (adjecentBombs == 0) {
+      notifyObservers(pos, CellState.REVEALED, adjecentBombs); // Notify observers about the change in state
+
+      if (adjecentBombs == 0) { // If the cell has no adjacent bombs, reveal all neighbours
         autoRevealNeighbours(pos);
       }
       if (checkWin() && this.gameState == GameState.ACTIVE_GAME) {
@@ -93,18 +93,13 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
       Cell bombCell = this.board.get(cell.pos());
       if (bombCell.hasBomb() && !bombCell.isFlagged()) {
         bombCell.setFlagged(true);
-        // Notify observers about the change in state
-        notifyObservers(cell.pos(), CellState.FLAGGED, 0);
+
+        notifyObservers(cell.pos(), CellState.FLAGGED, 0); // Notify observers about the change in state
       }
     }
   }
 
   private boolean checkWin() {
-    // If there are no mines, winning could be just revealing all cells or some
-    // other condition.
-    if (this.board.getTotalMines() == 0) {
-      return this.nonBombCellsRevealed == this.board.rows() * this.board.cols();
-    }
     return this.nonBombCellsRevealed == this.totalNonBombCells;
   }
 
@@ -112,7 +107,7 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
   private void autoRevealNeighbours(CellPosition pos) {
     for (CellPosition neighbor : this.board.getNeighbours(pos)) {
       if (neighbor != null && !this.board.get(neighbor).isRevealed() && !this.board.get(neighbor).isFlagged()) {
-        openCell(neighbor);
+        revealCell(neighbor);
       }
     }
   }
@@ -151,10 +146,10 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
     Cell cell = this.board.get(pos);
 
     if (!cell.isRevealed()) {
-      // Toggle the flag
-      cell.setFlagged(!cell.isFlagged());
-      // Update the number of bombs remaining, can go negative
-      if (cell.isFlagged()) {
+
+      cell.setFlagged(!cell.isFlagged()); // Toggle the flag
+
+      if (cell.isFlagged()) { // Update the number of bombs remaining, can go negative
         bombsRemaining--;
       } else {
         bombsRemaining++;
@@ -167,8 +162,7 @@ public class GameModel implements ViewableGameModel, ControllableGameModel {
         newState = CellState.UNREVEALED;
       }
 
-      // Notify observers about the change in state,
-      notifyObservers(pos, newState, 0);
+      notifyObservers(pos, newState, 0); // Notify observers about the change in state,
     }
   }
 

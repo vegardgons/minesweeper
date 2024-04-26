@@ -131,6 +131,7 @@ public class GameView extends JPanel implements GameObserver {
       gameEnd(g2, "You won");
     }
     if (this.model.getGameState() == GameState.GAME_LOST) {
+      this.setBackground(this.colorTheme.getBombColor());
       gameEnd(g2, "You lost");
 
     }
