@@ -5,7 +5,6 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Collection;
-import java.util.Random;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -13,14 +12,19 @@ import org.junit.jupiter.api.Test;
 import no.uib.inf101.grid.Cell;
 import no.uib.inf101.grid.CellPosition;
 
-public class GameBoardTest {
+class GameBoardTest {
 
   private GameBoard board;
-  private Random random;
 
   @BeforeEach
   public void setUp() {
     board = new GameBoard(9, 9, 10);
+  }
+
+  @Test
+  public void testGameBoard() {
+    assertEquals(9, board.rows());
+    assertEquals(9, board.cols());
   }
 
   @Test

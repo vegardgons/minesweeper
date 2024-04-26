@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
 import no.uib.inf101.grid.Cell;
 import no.uib.inf101.grid.CellPosition;
 
-public class GameModelTest {
+class GameModelTest {
 
   private GameModel model;
   private GameBoard board;
