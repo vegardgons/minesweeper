@@ -97,6 +97,18 @@ public class GridTest {
       // Test passed
     }
   }
+
+  @Test
+  void throwsExceptionWhenCoordinateOffGrid2() {
+    IGrid<String> grid = new Grid<>(3, 2, "x");
+    
+    try {
+      grid.set(new CellPosition(3, 1), "y");
+      fail();
+    } catch (IndexOutOfBoundsException e) {
+      // Test passed
+    }
+  }
   
   @Test
   void testIterator() {
@@ -116,4 +128,5 @@ public class GridTest {
     assertTrue(items.contains(new GridCell<String>(new CellPosition(2, 1), "c")));
     assertTrue(items.contains(new GridCell<String>(new CellPosition(0, 1), "x")));
   }
+
 }

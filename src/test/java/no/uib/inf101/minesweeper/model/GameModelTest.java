@@ -34,6 +34,12 @@ class GameModelTest {
   }
 
   @Test
+  public void testClockTick() {
+    model.clockTick();
+    assertEquals(1, model.getTimer());
+  }
+
+  @Test
   public void testRevealEmptyCell() {
     model.openCell(emptyCell);
     assertTrue(board.get(emptyCell).isRevealed());
@@ -204,5 +210,7 @@ class GameModelTest {
     assertEquals(10, firstGameMines);
     assertEquals(10, secondGameMines);
   }
+
+ 
 
 }

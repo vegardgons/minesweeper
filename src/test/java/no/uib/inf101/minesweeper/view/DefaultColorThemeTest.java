@@ -10,13 +10,26 @@ import org.junit.jupiter.api.Test;
 public class DefaultColorThemeTest {
   
   @Test
-  public void sanityDefaultColorThemeTest() {
+  void sanityDefaultColorThemeTest() {
     ColorTheme color = new DefaultColorTheme();
     assertEquals(Color.RED, color.getBackgroundColor());
     assertEquals(Color.GRAY, color.getRevealedCellColor());
     assertEquals(Color.RED, color.getBombColor());
     assertEquals(Color.LIGHT_GRAY, color.getGridColor());
     assertEquals(Color.GREEN, color.getBackgroundWinColor());
+  }
+
+  @Test
+  void getColorByNumberTest() {
+    ColorTheme color = new DefaultColorTheme();
+    assertEquals(Color.BLUE, color.getColorByNumber(1));
+    assertEquals(Color.GREEN, color.getColorByNumber(2));
+    assertEquals(Color.RED, color.getColorByNumber(3));
+    assertEquals(new Color(0, 0, 139), color.getColorByNumber(4));
+    assertEquals(new Color(0, 0, 139), color.getColorByNumber(5));
+    assertEquals(Color.CYAN, color.getColorByNumber(6));
+    assertEquals(Color.BLACK, color.getColorByNumber(7));
+    assertEquals(Color.BLACK, color.getColorByNumber(8));
     assertThrows(IllegalArgumentException.class, () -> color.getColorByNumber(9));
   }
 }
