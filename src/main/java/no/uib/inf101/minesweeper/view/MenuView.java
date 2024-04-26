@@ -41,10 +41,10 @@ public class MenuView implements ActionListener {
     this.beginnerButton = addButton(buttons, "Beginner");
     this.intermediateButton = addButton(buttons, "Intermediate");
     this.expertButton = addButton(buttons, "Expert");
-
     frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     frame.add(buttons);
     frame.pack();
+    frame.setLocationRelativeTo(null);
     frame.setVisible(true);
   }
 
@@ -70,8 +70,10 @@ public class MenuView implements ActionListener {
     GameView view = new GameView(model);
     new GameController(model, view);
     gameFrame.setContentPane(view);
+    gameFrame.setResizable(false);
     gameFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     gameFrame.pack();
+    gameFrame.setLocationRelativeTo(null);
     gameFrame.setVisible(true);
 
   }
