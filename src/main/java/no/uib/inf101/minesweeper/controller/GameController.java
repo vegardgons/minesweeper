@@ -57,7 +57,7 @@ public class GameController extends MouseAdapter implements java.awt.event.KeyLi
       this.controller.toggleFlag(pos);
     }
     this.view.repaint();
-    
+
   }
 
   private void clockTick(ActionEvent e) {
@@ -78,11 +78,18 @@ public class GameController extends MouseAdapter implements java.awt.event.KeyLi
   public void keyPressed(KeyEvent e) {
     if (e.getKeyCode() == KeyEvent.VK_R) {
       if (this.controller.getGameState() != GameState.ACTIVE_GAME) {
-        JFrame frame = (JFrame) SwingUtilities.getWindowAncestor(this.view);
-        frame.dispose();
-        new MenuView();
+        System.out.println("Returning to main menu.");
+        resetGame();
       }
     }
+  }
+
+  private void resetGame() {
+    JFrame frame = (JFrame) SwingUtilities.getWindowAncestor(this.view);
+    if (frame != null) {
+      frame.dispose(); // Close current game
+    }
+    new MenuView(); // Open new menu
   }
 
   @Override
