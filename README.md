@@ -2,7 +2,7 @@
 
 ## Beskrivelse
 
-Minesweeper er et klassisk puslespill som tester både taktikk og tilfeldighet. Spillet byr på en digital gjenskapelse av det tradisjonelle minesveiper-spillet hvor spilleren skal åpne celler på et brett uten å treffe miner som er skjult under noen av cellene.
+Minesweeper er et klassisk logisk puslespill hvor spilleren skal åpne celler på et brett uten å treffe miner som er skjult under noen av cellene.
 
 ## Funksjoner
 
