@@ -64,7 +64,7 @@ public class MenuView implements ActionListener {
     } else if (e.getSource() == expertButton) {
       System.out.println("Set gamemode to expert");
       board = new GameBoard(22, 22, 90);
-      gameFrame.setPreferredSize(new Dimension(750, 850));
+      gameFrame.setPreferredSize(new Dimension(700, 800));
     }
     GameModel model = new GameModel(board);
     GameView view = new GameView(model);
