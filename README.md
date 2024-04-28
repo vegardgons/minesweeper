@@ -19,4 +19,7 @@ Minesweeper er et klassisk logisk puslespill hvor spilleren skal åpne celler p�
 3. **Flagg miner:** Høyreklikk på celler for å markere dem som miner.
 4. **Vinn spillet:** For å vinne må du åpne alle celler som ikke inneholder miner.
 
-### Video link: (https://youtube.com/shorts/IsUL_D6dPaY)
+
+
+[![Video link:](/src/main/resources/screenshot.jpg)](https://youtube.com/shorts/IsUL_D6dPaY)
+## https://youtube.com/shorts/IsUL_D6dPaY
