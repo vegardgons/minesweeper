@@ -5,7 +5,7 @@ import java.awt.Color;
 /**
  * Represents the default color theme for minesweeper.
  */
-public class DefaultColorTheme implements ColorTheme {
+class DefaultColorTheme implements ColorTheme {
 
   @Override
   public Color getColorByNumber(int number) {

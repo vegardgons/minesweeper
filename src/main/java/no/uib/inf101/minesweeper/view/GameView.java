@@ -38,7 +38,7 @@ public class GameView extends JPanel implements GameObserver {
    * 
    * @param model the model to create the view from
    */
-  public GameView(ViewableGameModel model) {
+  GameView(ViewableGameModel model) {
     this.model = model;
     this.board = model.getBoard();
     this.model.addObserver(this);

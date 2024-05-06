@@ -3,7 +3,7 @@ package no.uib.inf101.minesweeper.view;
 
 import java.awt.Color;
 
-public interface ColorTheme {
+interface ColorTheme {
 
   /**
    * Get the color of the number.
