@@ -1,7 +1,7 @@
 package no.uib.inf101.grid;
 
 
-public interface ICell {
+interface ICell {
   
   /**
    * Sets whether the cell has a bomb.

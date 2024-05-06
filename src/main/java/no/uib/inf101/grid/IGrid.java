@@ -1,6 +1,6 @@
 package no.uib.inf101.grid;
 
-public interface IGrid<E> extends GridDimension, Iterable<GridCell<E>> {
+interface IGrid<E> extends GridDimension, Iterable<GridCell<E>> {
 
   /**
    * Sets the value of a position in the grid. A subsequent call to {@link #get}

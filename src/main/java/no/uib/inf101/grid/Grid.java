@@ -22,7 +22,7 @@ public class Grid<E> implements IGrid<E> {
    * @param cols         the number of cols
    * @param defaultValue the default value for grid cells
    */
-  public Grid(int rows, int cols, E defaultValue) {
+  protected Grid(int rows, int cols, E defaultValue) {
     this.rows = rows;
     this.cols = cols;
     this.defaultValue = defaultValue;
