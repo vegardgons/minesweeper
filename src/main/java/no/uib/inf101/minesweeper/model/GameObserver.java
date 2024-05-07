@@ -2,6 +2,7 @@ package no.uib.inf101.minesweeper.model;
 
 import no.uib.inf101.grid.CellPosition;
 
+@FunctionalInterface
 public interface GameObserver {
 
   /**

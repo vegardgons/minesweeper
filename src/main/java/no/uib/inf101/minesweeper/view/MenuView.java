@@ -26,14 +26,14 @@ public class MenuView implements ActionListener {
   private final JButton intermediateButton;
   private final JButton expertButton;
 
-  private JFrame frame;
+  private final JFrame frame;
 
   /**
    * Creates a new MenuView.
    */
   public MenuView() {
-    frame = new JFrame();
-    frame.setTitle("Menu");
+    this.frame = new JFrame();
+    this.frame.setTitle("Menu");
 
     JPanel buttons = new JPanel();
     buttons.setLayout(new BoxLayout(buttons, BoxLayout.Y_AXIS));
@@ -41,27 +41,27 @@ public class MenuView implements ActionListener {
     this.beginnerButton = addButton(buttons, "Beginner");
     this.intermediateButton = addButton(buttons, "Intermediate");
     this.expertButton = addButton(buttons, "Expert");
-    frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-    frame.add(buttons);
-    frame.pack();
-    frame.setLocationRelativeTo(null);
-    frame.setVisible(true);
+    this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    this.frame.add(buttons);
+    this.frame.pack();
+    this.frame.setLocationRelativeTo(null);
+    this.frame.setVisible(true);
   }
 
   @Override
   public void actionPerformed(ActionEvent e) {
-    frame.dispose();
+    this.frame.dispose();
     JFrame gameFrame = new JFrame("Minesweeper");
     GameBoard board = null;
-    if (e.getSource() == beginnerButton) {
+    if (e.getSource() == this.beginnerButton) {
       System.out.println("Set gamemode to beginner");
       board = new GameBoard(9, 9, 10);
       gameFrame.setPreferredSize(new Dimension(500, 600));
-    } else if (e.getSource() == intermediateButton) {
+    } else if (e.getSource() == this.intermediateButton) {
       System.out.println("Set gamemode to intermediate");
       board = new GameBoard(16, 16, 40);
       gameFrame.setPreferredSize(new Dimension(600, 700));
-    } else if (e.getSource() == expertButton) {
+    } else if (e.getSource() == this.expertButton){
       System.out.println("Set gamemode to expert");
       board = new GameBoard(22, 22, 90);
       gameFrame.setPreferredSize(new Dimension(700, 800));
