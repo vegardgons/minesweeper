@@ -1,0 +1,14 @@
+stages:
+  - push
+
+push_to_github:
+  stage: push
+  only:
+    - master  # Or whichever branch(es) you want to push to GitHub
+  script:
+    - git remote add github https://github.com/your_username/minesweeper-game.git || true  # Add GitHub repo as a remote, ignore if already exists
+    - git push --force github HEAD:master  # Force push to GitHub; adjust the target branch as necessary
+  environment:
+    name: production
+  variables:
+    GIT_STRATEGY: none
